@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "@posthog/nuxt",
     "@nuxtjs/sitemap",
+    "@vite-pwa/nuxt",
   ],
 
   site: {
@@ -57,6 +58,8 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Organize sua instituição de ensino com excelência!' },
         { name: 'robots', content: 'noindex, nofollow' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Estud' },
         { property: 'og:site_name', content: 'Estud' },
         { property: 'og:locale', content: 'pt_BR' },
         { property: 'og:type', content: 'website' },
@@ -72,8 +75,61 @@ export default defineNuxtConfig({
         { name: 'twitter:description', content: 'Organize sua instituição de ensino com excelência!' },
         { name: 'twitter:image', content: 'https://estud.com.br/images/campus-preview.png' },
         { name: 'twitter:image:alt', content: 'Tela de ocupação de campus do Estud: mapa de uso das salas por dia e turno' }
+      ],
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'apple-touch-icon', href: '/pwa/apple-touch-icon.png' }
       ]
     }
+  },
+
+  pwa: {
+    // Com "autoUpdate" o módulo recarrega a página aberta a cada deploy, e quem está
+    // preenchendo um formulário perde o que digitou.
+    registerType: "prompt",
+    manifest: {
+      id: "/",
+      name: "Estud - Gestão Educacional",
+      short_name: "Estud",
+      description: "Organize sua instituição de ensino com excelência!",
+      lang: "pt-BR",
+      start_url: "/home",
+      scope: "/",
+      display: "standalone",
+      background_color: "#6b3de8",
+      theme_color: "#6b3de8",
+      icons: [
+        { src: "/pwa/icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "/pwa/icon-512.png", sizes: "512x512", type: "image/png" },
+        { src: "/pwa/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      ],
+      related_applications: [
+        { platform: "webapp", url: "https://estud.com.br/manifest.webmanifest" },
+      ],
+    },
+    generateSW: {
+      // O módulo procura por _payload.json quando há rota pré-renderizada (@nuxt/content),
+      // e o build quebra se nenhum existir.
+      globStrict: false,
+      navigateFallback: null,
+      globPatterns: ["offline/index.html", "pwa/*.png"],
+      runtimeCaching: [
+        {
+          // Os logins com Google e SSO navegam por /api: um callback lento cairia na tela
+          // "Sem internet" com o código de login já consumido.
+          urlPattern: ({ request, url }) =>
+            request.mode === "navigate" && !url.pathname.startsWith("/api/"),
+          handler: "NetworkOnly",
+          options: {
+            networkTimeoutSeconds: 10,
+            precacheFallback: { fallbackURL: "/offline" },
+          },
+        },
+      ],
+    },
+    client: {
+      installPrompt: true,
+    },
   },
 
   content: {
@@ -104,6 +160,9 @@ export default defineNuxtConfig({
   routeRules: {
     "/api/**": {
       cors: true,
+    },
+    "/sw.js": {
+      headers: { "cache-control": "no-cache" },
     },
   },
 

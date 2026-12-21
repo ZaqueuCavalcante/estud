@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sem internet · Estud</title>
+  <!-- Aberta pelo service worker sem rede e sem o Nuxt: não pode depender de nenhum arquivo externo. -->
+  <style>
+    :root { color-scheme: light; --bg: #fff; --title: #18181b; --text: #71717a; --primary: #7d52f4; --on-primary: #fff; }
+    :root.dark { color-scheme: dark; --bg: #18181b; --title: #fff; --text: #a1a1aa; --primary: #a07ff6; --on-primary: #18181b; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; box-sizing: border-box; padding: 1.5rem; background: var(--bg); color: var(--text); font-family: Saira, system-ui, sans-serif; text-align: center; }
+    .logo { width: 72px; height: 72px; }
+    h1 { margin: 1.5rem 0 .5rem; font-size: 1.5rem; color: var(--title); }
+    p { margin: 0 auto; max-width: 22rem; line-height: 1.5; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 1.5rem; padding: .625rem 1rem; border: 0; border-radius: .375rem; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 500; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    button:disabled { opacity: .75; cursor: default; }
+    button svg { width: 1.25rem; height: 1.25rem; }
+    .loader { display: none; animation: spin 1s linear infinite; }
+    button[aria-busy="true"] .loader { display: block; }
+    button[aria-busy="true"] .refresh { display: none; }
+    #status { min-height: 3rem; margin-top: 1rem; font-size: .875rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .loader { animation-duration: 3s; } }
+  </style>
+  <script>
+    (function () {
+      var preference = null
+      try { preference = localStorage.getItem('nuxt-color-mode') } catch (e) {}
+      var systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+      if (preference === 'dark' || (preference !== 'light' && systemDark)) document.documentElement.classList.add('dark')
+    })()
+  </script>
+</head>
+<body>
+  <main>
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#6b3de8"/><path fill="#fff" d="M 10.98 20.5Q 9.46 20.5 8.27 19.61Q 7.08 18.72 6.4 17.13Q 5.73 15.53 5.73 13.49Q 5.73 11.37 6.34 9.54Q 6.96 7.72 8.08 6.37Q 9.2 5.02 10.71 4.26Q 12.22 3.5 13.97 3.5Q 16.09 3.5 17.18 4.56Q 18.27 5.62 18.27 7.66Q 18.27 9.19 17.44 10.41Q 16.61 11.63 15.16 12.32Q 13.71 13.01 11.84 13.01Q 10.92 13.01 10.12 12.9Q 9.32 12.8 8.57 12.63L 8.65 11.63H 9.72Q 11.38 11.63 12.62 11.07Q 13.85 10.51 14.54 9.47Q 15.23 8.44 15.23 7.09Q 15.23 6.08 14.76 5.54Q 14.28 4.99 13.42 4.99Q 12.33 4.99 11.47 5.81Q 10.61 6.63 10.0 7.94Q 9.4 9.24 9.09 10.74Q 8.77 12.23 8.77 13.58Q 8.77 16.11 9.53 17.38Q 10.29 18.66 11.78 18.66Q 14.6 18.66 16.41 15.85Q 17.47 16.02 17.47 16.62Q 16.24 18.63 14.67 19.57Q 13.11 20.5 10.98 20.5Z"/></svg>
+    <h1>Sem internet</h1>
+    <p>Confira a sua conexão e tente de novo.</p>
+    <button id="retry" type="button" aria-busy="false">
+      <svg class="refresh" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></svg>
+      <svg class="loader" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      Tentar de novo
+    </button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    var button = document.getElementById('retry')
+    var message = document.getElementById('status')
+
+    // Sem um tempo mínimo, o fetch offline falha na hora e o botão só pisca.
+    var MIN_MS = 900
+    var TIMEOUT_MS = 8000
+
+    function wait(ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms) })
+    }
+
+    // navigator.onLine diz true em Wi-Fi sem internet, então a pergunta vai ao servidor.
+    function isOnline() {
+      var controller = new AbortController()
+      var timer = setTimeout(function () { controller.abort() }, TIMEOUT_MS)
+      return fetch('/favicon.ico?online=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: controller.signal })
+        .then(function (response) { return response.ok })
+        .catch(function () { return false })
+        .finally(function () { clearTimeout(timer) })
+    }
+
+    function retry() {
+      if (button.disabled) return
+      button.disabled = true
+      button.setAttribute('aria-busy', 'true')
+      message.textContent = ''
+
+      Promise.all([isOnline(), wait(MIN_MS)]).then(function (results) {
+        if (results[0]) return location.reload()
+
+        button.disabled = false
+        button.setAttribute('aria-busy', 'false')
+        message.textContent = 'Ainda sem internet. Tente de novo em instantes.'
+      })
+    }
+
+    button.addEventListener('click', retry)
+    window.addEventListener('online', retry)
+  </script>
+</body>
+</html>
