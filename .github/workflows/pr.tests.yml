@@ -149,3 +149,9 @@ jobs:
     - name: Web Unit Tests
       working-directory: Web
       run: pnpm test
+
+    - name: Web Build
+      working-directory: Web
+      env:
+        NODE_OPTIONS: --max-old-space-size=4096
+      run: pnpm build
