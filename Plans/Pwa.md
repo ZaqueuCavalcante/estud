@@ -3,7 +3,7 @@
 Trazer para o Estud a instalação como app que o Molecando já tem: ícone na tela de início, abertura em
 tela cheia, botão "Instalar" no Android e guia passo a passo no iPhone.
 
-Referência: `molecando@8634f86`, pasta `web/`. Este documento é só o plano, nenhum código foi alterado.
+Referência: `molecando@8634f86`, pasta `web/`. Este documento é só o plano do PWA.
 
 ## Resumo
 
@@ -56,23 +56,20 @@ Estud é aberto pelo ícone.
 
 ## O que muda no Estud
 
-### 1. O módulo precisa de dois ajustes para buildar
+### 1. O módulo precisa de um ajuste para buildar
 
-O Estud está no Nuxt 4.4.6 com Vite 7.3.5; o Molecando, no Nuxt 4.7.1 com Vite 8.4.2. Testei
-`@vite-pwa/nuxt@2.0.5` numa cópia descartável do `Web/`:
+Com as versões deste PR (Nuxt 4.7.1 e Vite 8.4.2, as mesmas do Molecando), testei `@vite-pwa/nuxt@2.0.5` numa
+cópia descartável do `Web/`:
 
 | Tentativa | Resultado |
 |---|---|
-| Só o módulo | Build quebra: `Cannot find package 'rolldown'` |
-| Com `rolldown@1.4.0` em `devDependencies` | Build quebra: o padrão `**/_payload.json` não encontra arquivos |
-| Com `rolldown` e `generateSW.globStrict: false` | Build passa, service worker ativa e a tela sem internet abre |
+| Só o módulo | Build quebra: o padrão `**/_payload.json` não encontra arquivos |
+| Com `generateSW.globStrict: false` | Build passa, service worker ativa e a tela sem internet abre |
+
+O módulo adiciona esse padrão porque o `@nuxt/content` pré-renderiza uma rota; o Molecando não usa esse pacote.
 
 A cópia usou ícones do Molecando e fontes do Google desligadas, porque o ambiente não alcança todos os
 provedores. O teste não cobriu instalação em celular de verdade.
-
-Alternativa: atualizar antes para o Nuxt 4.7 com Vite 8. É uma mudança maior e não precisa travar o PWA.
-Usar a versão 1.1.1 do módulo não compensa: a configuração muda de nome (`workbox`) e ela recusa
-`networkTimeoutSeconds` com `NetworkOnly`, que a tela sem internet usa.
 
 O módulo também não colocou o `<link rel="manifest">` na página durante o teste. Ele precisa ser declarado
 em `app.head.link`, como o Molecando faz.
@@ -133,7 +130,7 @@ usa os `env()` sem essa opção. Para a primeira versão, manter o viewport atua
 
 ### PR 1: Estud instalável
 
-- `Web/package.json` e `pnpm-lock.yaml`: `@vite-pwa/nuxt` e `rolldown` em `devDependencies`.
+- `Web/package.json` e `pnpm-lock.yaml`: `@vite-pwa/nuxt` em `devDependencies`.
 - `Web/public/pwa/`: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` e `apple-touch-icon.png` (180),
   gerados do `EstudIcon.vue`. O maskable e o do iPhone têm fundo violeta até a borda, sem transparência, com
   o "e" dentro dos 80% centrais.
@@ -234,8 +231,8 @@ O service worker não roda em `nuxt dev`: usar `pnpm build` e `pnpm preview`. Em
 **Automático**
 
 - Unitários do `ios-browser.ts`.
-- `pnpm build` precisa passar. O workflow de PR roda só os testes unitários do front, então um erro como o do
-  `rolldown` não apareceria nele. Vale adicionar o build ao `pr.tests.yml` junto do PR 1.
+- `pnpm build` precisa passar. O workflow de PR roda só os testes unitários do front, então um erro de build
+  não apareceria nele. Vale adicionar o build ao `pr.tests.yml` junto do PR 1.
 
 **Manual, em aparelho de verdade**
 
@@ -262,5 +259,3 @@ O service worker não roda em `nuxt dev`: usar `pnpm build` e `pnpm preview`. Em
 1. **Quem vê o banner?** Sugestão: só alunos e professores, que usam mais o celular. Gestores encontram
    "Instalar app" na conta.
 2. **Aumentar a duração da sessão?** Sugestão: manter os 4 dias agora e decidir com os dados do PostHog.
-3. **Atualizar para o Nuxt 4.7 antes?** Sugestão: não. Fazer o PWA com os dois ajustes e remover o que
-   sobrar quando a atualização acontecer.
