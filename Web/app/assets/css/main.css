@@ -5,6 +5,28 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
+/* App instalado: segurar o dedo não seleciona texto nem abre os menus do navegador.
+   Para liberar um trecho, usar a classe select-text. */
+@media (display-mode: standalone) and (pointer: coarse) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
 input[type=number].no-spinners::-webkit-outer-spin-button,
 input[type=number].no-spinners::-webkit-inner-spin-button {
   margin: 0;
