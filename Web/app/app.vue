@@ -14,7 +14,7 @@ const locale = extendLocale(ptBR, {
 
 const colorMode = useColorMode()
 
-const color = computed(() => colorMode.value === 'dark' ? '#1b1718' : 'white')
+const color = computed(() => colorMode.value === 'dark' ? '#18181b' : 'white')
 
 useEventListener('keydown', (e: KeyboardEvent) => {
   if (e.ctrlKey && e.shiftKey && e.key === 'L') {
@@ -35,7 +35,7 @@ useHead(() => {
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { key: 'theme-color', name: 'theme-color', content: color.value },
+      { name: 'theme-color', content: color.value },
       { property: 'og:url', content: canonical }
     ],
     link: [
