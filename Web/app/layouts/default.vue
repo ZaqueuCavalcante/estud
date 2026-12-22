@@ -199,6 +199,9 @@ const groups = computed(() => [
 
     <NotificationsSlideover />
 
+    <PwaInstallBanner />
+    <PwaIosGuide />
+
     <div class="fixed top-4 right-6 z-50 flex items-center gap-3">
       <ColorModeToggle />
       <UChip

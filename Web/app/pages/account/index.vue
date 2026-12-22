@@ -7,6 +7,8 @@ const { account, updateAccount, updateProfilePhoto, removeProfilePhoto } = useUs
 const config = useRuntimeConfig()
 const loggingOut = useState('loggingOut', () => false)
 
+const { canInstall, install } = usePwaInstall()
+
 const isMobile = useIsMobile()
 const toast = useToast()
 const editNameOpen = ref(false)
@@ -152,7 +154,15 @@ async function logout() {
         </div>
       </div>
 
-      <div class="flex justify-end border-t border-default px-6 py-3 sm:px-8">
+      <div class="flex flex-wrap justify-end gap-2 border-t border-default px-6 py-3 sm:px-8">
+        <UButton
+          v-if="canInstall"
+          label="Instalar app"
+          icon="i-lucide-download"
+          color="neutral"
+          variant="ghost"
+          @click="() => { install() }"
+        />
         <UButton
           label="Sair da conta"
           icon="i-lucide-log-out"
