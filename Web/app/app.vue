@@ -16,6 +16,10 @@ const colorMode = useColorMode()
 
 const color = computed(() => colorMode.value === 'dark' ? '#18181b' : 'white')
 
+// O servidor não conhece o tema salvo no localStorage e manda sempre a cor clara. Sem este
+// script, a barra de status do PWA pisca em branco no modo escuro até a hidratação.
+const themeColorScript = `if (window.__NUXT_COLOR_MODE__?.value === 'dark') document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#18181b')`
+
 useEventListener('keydown', (e: KeyboardEvent) => {
   if (e.ctrlKey && e.shiftKey && e.key === 'L') {
     colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
@@ -41,6 +45,9 @@ useHead(() => {
     link: [
       { rel: 'icon', href: '/favicon.ico' },
       { rel: 'canonical', href: canonical }
+    ],
+    script: [
+      { key: 'theme-color', innerHTML: themeColorScript, tagPosition: 'bodyOpen' }
     ]
   }
 })
