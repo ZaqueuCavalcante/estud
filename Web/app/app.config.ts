@@ -13,7 +13,18 @@ export default defineAppConfig({
     // já está apertado — o rótulo sozinho diz a mesma coisa.
     breadcrumb: {
       slots: {
-        linkLeadingIcon: 'hidden lg:block'
+        linkLeadingIcon: 'hidden lg:block',
+        // Só os dois últimos níveis no mobile. Os separadores também são `li`,
+        // daí o 4 pra esconder do antepenúltimo nível pra trás.
+        item: 'max-sm:nth-last-[n+4]:hidden',
+        separator: 'max-sm:nth-last-[n+4]:hidden'
+      }
+    },
+    // Os botões de tema e notificações do layout são `fixed` sobre a navbar:
+    // sem esse espaço o título passa por baixo deles.
+    dashboardNavbar: {
+      slots: {
+        root: 'pe-28 sm:pe-28'
       }
     },
     // O botão de fechar é `absolute top-4 end-4` e nada reservava espaço pra
