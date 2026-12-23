@@ -333,7 +333,12 @@ function replaceImage(view: EditorView, localSrc: string, src: string | null) {
     :ui="{ base: 'sm:px-0' }"
   >
     <template v-if="!readonly" #default="{ editor }">
-      <UEditorToolbar :editor="editor" :items="toolbarItems" class="border-b border-default pb-3" />
+      <UEditorToolbar
+        :editor="editor"
+        :items="toolbarItems"
+        class="border-b border-default pb-3"
+        :ui="{ base: 'flex-wrap', separator: 'max-sm:hidden' }"
+      />
       <UEditorSuggestionMenu :editor="editor" :items="suggestionItems" />
       <UEditorMentionMenu v-if="mentionables" :editor="editor" :items="mentionItems" />
     </template>
