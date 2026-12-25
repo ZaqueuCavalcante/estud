@@ -76,7 +76,7 @@ function isHappeningNow(dayKey: string, { start, end }: AgendaDiscipline) {
           <component
             :is="item.classId ? NuxtLink : 'div'"
             :to="item.classId ? `/classes/${item.classId}` : undefined"
-            class="flex gap-4 rounded-lg border-l-4 p-4"
+            class="flex gap-4 rounded-lg p-4"
             :class="colors.get(item.name)"
           >
             <span class="flex shrink-0 flex-col text-sm tabular-nums">
