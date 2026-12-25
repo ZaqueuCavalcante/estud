@@ -6,41 +6,9 @@ const props = defineProps<{
   days: AgendaDay[]
 }>()
 
-// ── Dias da semana ────────────────────────────────────────────
-const weekDays = [
-  { key: 'Monday', label: 'Segunda', short: 'Seg' },
-  { key: 'Tuesday', label: 'Terça', short: 'Ter' },
-  { key: 'Wednesday', label: 'Quarta', short: 'Qua' },
-  { key: 'Thursday', label: 'Quinta', short: 'Qui' },
-  { key: 'Friday', label: 'Sexta', short: 'Sex' },
-  { key: 'Saturday', label: 'Sábado', short: 'Sáb' },
-]
+const isMobile = useIsMobile()
 
-// ── Parsing de horários ───────────────────────────────────────
-// "H07_15" -> minutos desde a meia-noite (7*60 + 15 = 435)
-function toMinutes(hour: string): number {
-  const match = /^H(\d{2})_(\d{2})$/.exec(hour)
-  if (!match) return 0
-  return Number(match[1]) * 60 + Number(match[2])
-}
-
-function formatHour(hour: string): string {
-  const match = /^H(\d{2})_(\d{2})$/.exec(hour)
-  if (!match) return hour
-  return `${match[1]}:${match[2]}`
-}
-
-// Cada disciplina distinta recebe uma cor própria, atribuída por ordem
-// de aparição (só reaproveita cor se houver mais disciplinas que cores).
-const colorByName = computed(() => {
-  const map = new Map<string, string>()
-  for (const day of props.days) {
-    for (const item of day.disciplines) {
-      if (!map.has(item.name)) map.set(item.name, agendaPalette[map.size % agendaPalette.length]!)
-    }
-  }
-  return map
-})
+const colorByName = computed(() => agendaColors(props.days))
 
 function colorFor(name: string): string {
   return colorByName.value.get(name) ?? agendaPalette[0]!
@@ -59,26 +27,12 @@ onBeforeUnmount(() => {
 const nowMinutes = computed(() => now.value.getHours() * 60 + now.value.getMinutes())
 
 // ── Dia atual (indicador tipo Google Calendar) ────────────────
-const todayKey = computed(() => {
-  const keys = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-  return keys[now.value.getDay()] ?? null
-})
+const todayKey = computed(() => agendaDayKey(now.value))
 
 // ── Layout do grid ────────────────────────────────────────────
 const HOUR_HEIGHT = 64 // px por hora
 
-const disciplinesByDay = computed(() => {
-  const map = new Map<string, AgendaDiscipline[]>()
-  for (const d of props.days) map.set(d.day, d.disciplines)
-  return map
-})
-
-// Segunda a sexta sempre aparecem; sábado só quando tem aula.
-const visibleDays = computed(() =>
-  weekDays.filter(day =>
-    day.key !== 'Saturday' || (disciplinesByDay.value.get('Saturday')?.length ?? 0) > 0,
-  ),
-)
+const visibleDays = computed(() => visibleAgendaDays(props.days))
 
 const gridColumns = computed(() => `56px repeat(${visibleDays.value.length}, 1fr)`)
 const dayColumns = computed(() => `repeat(${visibleDays.value.length}, 1fr)`)
@@ -93,8 +47,8 @@ const range = computed(() => {
   let max = -Infinity
   for (const d of props.days) {
     for (const item of d.disciplines) {
-      min = Math.min(min, toMinutes(item.start))
-      max = Math.max(max, toMinutes(item.end))
+      min = Math.min(min, agendaHourToMinutes(item.start))
+      max = Math.max(max, agendaHourToMinutes(item.end))
     }
   }
   if (!isFinite(min) || !isFinite(max)) {
@@ -121,8 +75,8 @@ const gridHeight = computed(() =>
 const BLOCK_GAP = 3 // px de folga vertical pra o card não colar na linha da hora
 
 function blockStyle(item: AgendaDiscipline) {
-  const startMin = toMinutes(item.start)
-  const endMin = toMinutes(item.end)
+  const startMin = agendaHourToMinutes(item.start)
+  const endMin = agendaHourToMinutes(item.end)
   const top = ((startMin - range.value.startHour * 60) / 60) * HOUR_HEIGHT
   const height = Math.max(((endMin - startMin) / 60) * HOUR_HEIGHT, 24)
   return {
@@ -154,7 +108,9 @@ const nowLine = computed(() => {
 </script>
 
 <template>
-  <div v-if="hasAny" class="shrink-0 overflow-x-auto">
+  <AgendaDayCarousel v-if="hasAny && isMobile" :days="days" />
+
+  <div v-else-if="hasAny" class="shrink-0 overflow-x-auto">
     <div class="min-w-180 pb-3">
       <!-- Cabeçalho: dias da semana -->
       <div class="grid" :style="{ gridTemplateColumns: gridColumns }">
@@ -211,7 +167,7 @@ const nowLine = computed(() => {
           <!-- Blocos de aula (viram link quando a aula tem turma) -->
           <component
             :is="item.classId ? NuxtLink : 'div'"
-            v-for="(item, idx) in (disciplinesByDay.get(day.key) ?? [])"
+            v-for="(item, idx) in day.disciplines"
             :key="`${item.classId}-${idx}`"
             :to="item.classId ? `/classes/${item.classId}` : undefined"
             class="absolute inset-x-1 block rounded-md px-2 py-1 shadow-sm"
@@ -225,7 +181,7 @@ const nowLine = computed(() => {
           >
             <div class="text-xs font-semibold leading-tight wrap-break-word">{{ item.name }}</div>
             <div class="text-2xs opacity-80 tabular-nums">
-              {{ formatHour(item.start) }} – {{ formatHour(item.end) }}
+              {{ formatAgendaHour(item.start) }} – {{ formatAgendaHour(item.end) }}
             </div>
             <div class="mt-0.5 flex items-center gap-1 text-2xs opacity-80">
               <UIcon
