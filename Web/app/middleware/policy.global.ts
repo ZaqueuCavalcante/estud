@@ -3,7 +3,9 @@ import type { UserType } from '~/composables/useUserAccount'
 
 const routePolicies: Record<string, PolicyName> = {
   '/home': 'AccessHomePage',
+  '/more': 'AccessHomePage',
   '/classes': 'AccessClassesPage',
+  '/my-classes': 'AccessMyClassesPage',
   '/campi': 'AccessCampiPage',
   '/courses': 'AccessCoursesPage',
   '/security/sso': 'AccessSsoPage',

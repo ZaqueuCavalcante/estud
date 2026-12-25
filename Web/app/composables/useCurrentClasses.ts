@@ -18,6 +18,7 @@ const _useCurrentClasses = () => {
   const canSeeClasses = computed(() => canSeeTeacherClasses.value || canSeeStudentClasses.value)
 
   const classes = ref<CurrentClassItem[]>([])
+  const loading = ref(true)
 
   async function fetchClasses() {
     if (!canSeeClasses.value) {
@@ -31,10 +32,12 @@ const _useCurrentClasses = () => {
         { credentials: 'include' }
       )
       classes.value = data.classes
-    } catch { /* ignore */ }
+    } catch { /* ignore */ } finally {
+      loading.value = false
+    }
   }
 
-  return { classes, canSeeClasses, fetchClasses }
+  return { classes, loading, canSeeClasses, fetchClasses }
 }
 
 export const useCurrentClasses = createSharedComposable(_useCurrentClasses)

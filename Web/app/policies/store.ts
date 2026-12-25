@@ -514,6 +514,13 @@ export const Policies: Record<PolicyName, PolicyDefinition> = {
     ],
   },
 
+  AccessMyClassesPage: {
+    description: "Acessar a lista das próprias turmas",
+    requirements: [
+      hasAnyUserType(UserTypes.Teacher, UserTypes.Student),
+    ],
+  },
+
   // Calendar
   AccessCalendarPage: {
     description: "Acessar a página de calendário acadêmico",

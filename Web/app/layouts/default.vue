@@ -3,21 +3,18 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 import type { SidebarGroup, SidebarLink } from '~/composables/useSidebarNav'
 
 const open = ref(false)
-const { can } = usePolicy()
 const { account, fetchAccount } = useUserAccount()
 const { unreadCount } = useNotifications()
 const { isNotificationsSlideoverOpen } = useDashboard()
 const { classes: currentClasses, canSeeClasses, fetchClasses: fetchCurrentClasses } = useCurrentClasses()
 
-const { sidebarGroups, isLinkActive, isSidebarLinkActive } = useSidebarNav()
+const { sidebarGroups, visibleGroups: allowedGroups, isLinkActive, isSidebarLinkActive } = useSidebarNav()
 
 const route = useRoute()
 
-// Grupos que sobraram depois do filtro de permissões. Grupos sem nenhum item
-// visível são descartados, pra um perfil restrito não ver um título órfão.
 const visibleGroups = computed<SidebarGroup[]>(() =>
-  sidebarGroups
-    .map(group => ({ ...group, items: group.items.filter(({ policy }) => can(policy).value) }))
+  allowedGroups.value
+    .map(group => ({ ...group, items: group.items.filter(({ mobileOnly }) => !mobileOnly) }))
     .filter(group => group.items.length > 0)
 )
 
@@ -131,7 +128,10 @@ const groups = computed(() => [
 </script>
 
 <template>
-  <UDashboardGroup unit="rem">
+  <UDashboardGroup
+    unit="rem"
+    class="max-lg:[--bottom-nav-space:calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))]"
+  >
     <UDashboardSidebar
       id="estud"
       v-model:open="open"
@@ -224,5 +224,9 @@ const groups = computed(() => [
     </div>
 
     <slot />
+
+    <ClientOnly>
+      <MobileBottomNav />
+    </ClientOnly>
   </UDashboardGroup>
 </template>

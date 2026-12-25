@@ -66,6 +66,10 @@ input:autofill {
   }
 }
 
+:root {
+  --bottom-nav-height: 4rem;
+}
+
 @theme static {
   --font-sans: 'Saira', sans-serif;
 

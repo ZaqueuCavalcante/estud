@@ -38,7 +38,7 @@ useHead(() => {
     titleTemplate: (title?: string) => `${prefix}${title || 'Estud'}`,
     meta: [
       { charset: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { name: 'theme-color', content: color.value },
       { property: 'og:url', content: canonical }
     ],
@@ -51,6 +51,9 @@ useHead(() => {
     ]
   }
 })
+
+// Embaixo o toast cobriria a barra de navegação do celular.
+const hasBottomNav = useMediaQuery('(max-width: 1023px)')
 
 const loggingOut = useState('loggingOut', () => false)
 </script>
@@ -67,7 +70,7 @@ const loggingOut = useState('loggingOut', () => false)
 </style>
 
 <template>
-  <UApp :locale="locale" :tooltip="{ delayDuration: 0 }">
+  <UApp :locale="locale" :tooltip="{ delayDuration: 0 }" :toaster="{ position: hasBottomNav ? 'top-center' : 'bottom-right' }">
     <NuxtLoadingIndicator color="var(--ui-primary)" />
     <NuxtLayout>
       <NuxtPage />
