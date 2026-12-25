@@ -173,6 +173,7 @@ export type PolicyName
     | 'GetStudentClass'
     | 'GetTeacherCurrentClasses'
     | 'GetStudentCurrentClasses'
+    | 'AccessMyClassesPage'
   // Classrooms
     | 'AccessClassroomsPage'
     | 'GetClassroom'

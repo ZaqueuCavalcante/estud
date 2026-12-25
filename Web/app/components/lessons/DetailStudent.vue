@@ -6,7 +6,7 @@ const props = defineProps<{ classId: string, lessonId: string }>()
 const config = useRuntimeConfig()
 
 const breadcrumb = computed(() => [
-  { label: 'Turmas', icon: 'i-lucide-presentation' },
+  { label: 'Turmas', to: '/my-classes', icon: 'i-lucide-presentation' },
   { label: 'Detalhes', to: `/classes/${props.classId}` },
   { label: 'Aula' },
 ])

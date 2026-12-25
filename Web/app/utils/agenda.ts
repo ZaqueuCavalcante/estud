@@ -1,3 +1,5 @@
+import type { AgendaDay, AgendaDiscipline } from '~/types/agenda'
+
 export const agendaPalette = [
   'bg-blue-100 dark:bg-blue-950/50 border-blue-500 text-blue-900 dark:text-blue-100',
   'bg-emerald-100 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100',
@@ -13,3 +15,56 @@ export const agendaPalette = [
   'bg-sky-100 dark:bg-sky-950/50 border-sky-500 text-sky-900 dark:text-sky-100',
   'bg-pink-100 dark:bg-pink-950/50 border-pink-500 text-pink-900 dark:text-pink-100',
 ]
+
+export const agendaWeekDays = [
+  { key: 'Monday', label: 'Segunda', short: 'Seg' },
+  { key: 'Tuesday', label: 'Terça', short: 'Ter' },
+  { key: 'Wednesday', label: 'Quarta', short: 'Qua' },
+  { key: 'Thursday', label: 'Quinta', short: 'Qui' },
+  { key: 'Friday', label: 'Sexta', short: 'Sex' },
+  { key: 'Saturday', label: 'Sábado', short: 'Sáb' }
+]
+
+const dateDayKeys = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+export function agendaDayKey(date: Date): string {
+  return dateDayKeys[date.getDay()]!
+}
+
+// "H07_15" -> minutos desde a meia-noite (7*60 + 15 = 435)
+export function agendaHourToMinutes(hour: string): number {
+  const match = /^H(\d{2})_(\d{2})$/.exec(hour)
+  if (!match) return 0
+  return Number(match[1]) * 60 + Number(match[2])
+}
+
+export function formatAgendaHour(hour: string): string {
+  return hour.replace(/^H(\d{2})_(\d{2})$/, '$1:$2')
+}
+
+export interface VisibleAgendaDay {
+  key: string
+  label: string
+  short: string
+  disciplines: AgendaDiscipline[]
+}
+
+/** Segunda a sexta sempre aparecem; sábado só quando tem aula. */
+export function visibleAgendaDays(days: AgendaDay[]): VisibleAgendaDay[] {
+  return agendaWeekDays
+    .map(weekDay => ({
+      ...weekDay,
+      disciplines: (days.find(({ day }) => day === weekDay.key)?.disciplines ?? [])
+        .toSorted((a, b) => agendaHourToMinutes(a.start) - agendaHourToMinutes(b.start))
+    }))
+    .filter(day => day.key !== 'Saturday' || day.disciplines.length > 0)
+}
+
+/** Cada disciplina recebe uma cor própria, por ordem de aparição. */
+export function agendaColors(days: AgendaDay[]): Map<string, string> {
+  const colors = new Map<string, string>()
+  for (const { name } of days.flatMap(day => day.disciplines)) {
+    if (!colors.has(name)) colors.set(name, agendaPalette[colors.size % agendaPalette.length]!)
+  }
+  return colors
+}

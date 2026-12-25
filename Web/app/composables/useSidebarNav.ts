@@ -8,6 +8,8 @@ export interface SidebarLink {
   // Rotas que não ficam abaixo de `to` mas são telas de dentro dele: a sala
   // (/classrooms/7) é aberta a partir do campus.
   nested?: string[]
+  // Na sidebar as turmas do professor e do aluno já aparecem uma a uma, num grupo próprio.
+  mobileOnly?: boolean
 }
 
 export interface SidebarGroup {
@@ -30,6 +32,7 @@ export const sidebarGroups: SidebarGroup[] = [
     id: 'geral',
     items: [
       { label: 'Agenda',        icon: 'i-lucide-calendar-days',  to: '/agenda',             policy: 'AccessAgendaPage' },
+      { label: 'Turmas',        icon: 'i-lucide-presentation',   to: '/my-classes',         policy: 'AccessMyClassesPage', nested: ['/classes'], mobileOnly: true },
       { label: 'Frequência',    icon: 'i-lucide-calendar-check', to: '/frequencies',        policy: 'AccessFrequenciesPage' },
       { label: 'Documentos',    icon: 'i-lucide-file-text',      to: '/documents',          policy: 'AccessDocumentsPage' },
     ],
@@ -92,6 +95,15 @@ const sidebarLinks = sidebarGroups.flatMap(group => group.items)
 
 export function useSidebarNav() {
   const route = useRoute()
+  const { can } = usePolicy()
+
+  // Grupos que sobraram depois do filtro de permissões. Grupos sem nenhum item
+  // visível são descartados, pra um perfil restrito não ver um título órfão.
+  const visibleGroups = computed<SidebarGroup[]>(() =>
+    sidebarGroups
+      .map(group => ({ ...group, items: group.items.filter(({ policy }) => can(policy).value) }))
+      .filter(group => group.items.length > 0)
+  )
 
   // Um item cobre a própria rota e tudo abaixo dela: /campi/53 (detalhe de um
   // campus) mantém Campi como o item ativo.
@@ -107,5 +119,5 @@ export function useSidebarNav() {
   // sidebar (conta, detalhe de turma, ...) não têm.
   const currentLink = computed(() => sidebarLinks.find(isSidebarLinkActive) ?? null)
 
-  return { sidebarGroups, isLinkActive, isSidebarLinkActive, currentLink }
+  return { sidebarGroups, visibleGroups, isLinkActive, isSidebarLinkActive, currentLink }
 }

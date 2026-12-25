@@ -10,7 +10,5 @@ const name = computed(() => currentLink.value?.icon ?? props.icon)
 </script>
 
 <template>
-  <!-- Escondido no mobile, onde esse canto já é do botão que abre a sidebar
-       (o UDashboardSidebarToggle some no mesmo breakpoint, lg). -->
-  <UIcon v-if="name" :name="name" class="hidden size-5 shrink-0 text-highlighted lg:block" />
+  <UIcon v-if="name" :name="name" class="size-5 shrink-0 text-highlighted" />
 </template>

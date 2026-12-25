@@ -120,7 +120,7 @@ useEventListener(() => import.meta.client ? document : null, 'visibilitychange',
     <aside
       v-if="notice"
       role="status"
-      class="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-default p-3 shadow-lg ring ring-default"
+      class="fixed inset-x-3 bottom-[calc(var(--bottom-nav-space,0px)+1rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-default p-3 shadow-lg ring ring-default"
     >
       <UIcon
         :name="notice.icon"
@@ -147,7 +147,7 @@ useEventListener(() => import.meta.client ? document : null, 'visibilitychange',
     <aside
       v-else-if="visible"
       aria-label="Instalar o app"
-      class="fixed inset-x-3 bottom-4 z-40 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-default p-3 shadow-lg ring ring-default"
+      class="fixed inset-x-3 bottom-[calc(var(--bottom-nav-space,0px)+1rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-default p-3 shadow-lg ring ring-default"
     >
       <EstudIcon class="size-10 shrink-0" />
       <div class="min-w-0 flex-1">

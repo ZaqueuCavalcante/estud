@@ -16,7 +16,7 @@ const isEdit = !!props.activityId
 const activityUrl = `/classes/${props.classId}/activities/${props.activityId}`
 
 const breadcrumb = computed(() => [
-  { label: 'Turmas', icon: 'i-lucide-presentation' },
+  { label: 'Turmas', to: '/my-classes', icon: 'i-lucide-presentation' },
   { label: 'Detalhes', to: `/classes/${props.classId}` },
   ...(isEdit
     ? [{ label: 'Atividade', to: activityUrl }, { label: 'Editar' }]

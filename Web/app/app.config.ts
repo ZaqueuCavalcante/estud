@@ -6,7 +6,8 @@ export default defineAppConfig({
     },
     dashboardPanel: {
       slots: {
-        body: 'flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto px-4 py-4 sm:p-6'
+        // `--bottom-nav-space` só existe no layout que tem a barra de baixo.
+        body: 'flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto px-4 pt-4 pb-[calc(var(--bottom-nav-space,0px)+1rem)] sm:px-6 sm:pt-6 sm:pb-[calc(var(--bottom-nav-space,0px)+1.5rem)]'
       }
     },
     // No mobile o ícone do primeiro item só rouba largura de um breadcrumb que
@@ -24,7 +25,8 @@ export default defineAppConfig({
     // sem esse espaço o título passa por baixo deles.
     dashboardNavbar: {
       slots: {
-        root: 'pe-28 sm:pe-28'
+        root: 'pe-28 sm:pe-28',
+        toggle: 'hidden'
       }
     },
     // O botão de fechar é `absolute top-4 end-4` e nada reservava espaço pra
