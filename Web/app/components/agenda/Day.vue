@@ -6,16 +6,23 @@ const props = defineProps<{
   days: AgendaDay[]
 }>()
 
-const carousel = useTemplateRef('carousel')
+const panel = useTemplateRef('panel')
 const now = useNow({ interval: 60_000 })
 
 const todayKey = computed(() => agendaDayKey(now.value))
 const visibleDays = computed(() => visibleAgendaDays(props.days))
 const colors = computed(() => agendaColors(props.days))
 
-// Domingo, e sábado sem aula, não têm slide: a agenda abre na segunda.
-const startIndex = Math.max(0, visibleDays.value.findIndex(({ key }) => key === todayKey.value))
-const current = ref(startIndex)
+// Domingo, e sábado sem aula, não aparecem: a agenda abre na segunda.
+const current = ref(Math.max(0, visibleDays.value.findIndex(({ key }) => key === todayKey.value)))
+const day = computed(() => visibleDays.value[current.value] ?? visibleDays.value[0]!)
+
+useSwipe(panel, {
+  onSwipeEnd: (_, direction) => {
+    if (direction === 'left') current.value = Math.min(current.value + 1, visibleDays.value.length - 1)
+    if (direction === 'right') current.value = Math.max(current.value - 1, 0)
+  }
+})
 
 function isHappeningNow(dayKey: string, { start, end }: AgendaDiscipline) {
   if (dayKey !== todayKey.value) return false
@@ -33,33 +40,25 @@ function isHappeningNow(dayKey: string, { start, end }: AgendaDiscipline) {
       aria-label="Dias da semana"
     >
       <button
-        v-for="(day, index) in visibleDays"
-        :key="day.key"
+        v-for="(weekDay, index) in visibleDays"
+        :key="weekDay.key"
         type="button"
-        :aria-label="day.label"
+        :aria-label="weekDay.label"
         :aria-pressed="current === index"
         class="flex flex-col items-center gap-1 rounded-lg py-2 text-sm font-medium transition-colors"
         :class="current === index
           ? 'bg-primary text-inverted'
-          : day.key === todayKey ? 'bg-primary/10 text-primary' : 'text-muted active:bg-elevated'"
-        @click="() => { carousel?.emblaApi?.scrollTo(index) }"
+          : weekDay.key === todayKey ? 'bg-primary/10 text-primary' : 'text-muted active:bg-elevated'"
+        @click="() => { current = index }"
       >
-        {{ day.short }}
-        <span class="size-1.5 rounded-full" :class="day.disciplines.length ? 'bg-current' : 'bg-transparent'" />
+        {{ weekDay.short }}
+        <span class="size-1.5 rounded-full" :class="weekDay.disciplines.length ? 'bg-current' : 'bg-transparent'" />
       </button>
     </div>
 
-    <UCarousel
-      ref="carousel"
-      v-slot="{ item: day }"
-      :items="visibleDays"
-      :start-index="startIndex"
-      :ui="{
-        root: 'flex min-h-64 flex-1 flex-col',
-        viewport: 'flex flex-1 flex-col',
-        container: 'flex-1 items-stretch'
-      }"
-      @select="(index: number) => { current = index }"
+    <div
+      ref="panel"
+      class="min-h-64 flex-1 touch-pan-y"
     >
       <h2 class="flex items-center gap-2 text-lg font-semibold text-highlighted">
         {{ day.label }}
@@ -106,6 +105,6 @@ function isHappeningNow(dayKey: string, { start, end }: AgendaDiscipline) {
           Nenhuma aula neste dia.
         </p>
       </div>
-    </UCarousel>
+    </div>
   </div>
 </template>

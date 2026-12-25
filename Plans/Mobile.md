@@ -74,7 +74,7 @@ Uma por vez, na ordem de uso no celular:
    e meia na tela. Trocar por linha com título, apoio e selo.
 2. **Filtros**: busca e um botão "Filtros" que abre uma gaveta, no lugar de selects empilhados.
 3. **Criar**: botão flutuante acima da barra.
-4. **Agenda** (implementada): um dia por vez, em carrossel, abrindo no dia de hoje.
+4. **Agenda** (implementada): só o dia escolhido, abrindo em hoje. Troca tocando no dia ou arrastando.
 5. **Chamada do professor**: a tela que mais ganha com o celular na mão.
 
 ## Encontrado no caminho

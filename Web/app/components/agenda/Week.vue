@@ -108,7 +108,7 @@ const nowLine = computed(() => {
 </script>
 
 <template>
-  <AgendaDayCarousel v-if="hasAny && isMobile" :days="days" />
+  <AgendaDay v-if="hasAny && isMobile" :days="days" />
 
   <div v-else-if="hasAny" class="shrink-0 overflow-x-auto">
     <div class="min-w-180 pb-3">
