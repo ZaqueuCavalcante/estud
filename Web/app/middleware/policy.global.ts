@@ -50,8 +50,17 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const userTypes = to.meta.userTypes
   if (!routePolicy && !userTypes && !isClassDetail && !isClassroomDetail && !isCampusDetail && !isTeacherDetail && !isStudentDetail && !isDisciplineDetail && !isCourseDetail && !isCourseCurriculumRoute && !isCourseOfferingDetail && !isWebhookDetail) return
 
+  // Cookie porque o login pode passar pelo Google ou SSO, que saem do app e voltam em /home.
+  const afterLogin = useCookie<string | null>('estud-after-login', { maxAge: 10 * 60, sameSite: 'lax' })
+
+  function redirectToLogin() {
+    if (!to.query.push) return navigateTo('/')
+    afterLogin.value = to.fullPath
+    return navigateTo('/login')
+  }
+
   if (import.meta.server) {
-    if (!useCookie(BEARER_COOKIE).value) return navigateTo('/')
+    if (!useCookie(BEARER_COOKIE).value) return redirectToLogin()
     return
   }
 
@@ -68,8 +77,14 @@ export default defineNuxtRouteMiddleware(async (to) => {
         method: 'POST',
         credentials: 'include'
       }).catch(() => {})
-      return navigateTo('/')
+      return redirectToLogin()
     }
+  }
+
+  if (to.path === '/home' && afterLogin.value) {
+    const target = afterLogin.value
+    afterLogin.value = null
+    return navigateTo(target)
   }
 
   if (userTypes && !userTypes.includes(account.value!.userType)) {

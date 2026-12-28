@@ -13,6 +13,9 @@ public static partial class Policies
     public const string MarkNotificationsAsViewed = nameof(MarkNotificationsAsViewed);
     public const string GetUnreadNotificationsCount = nameof(GetUnreadNotificationsCount);
 
+    public const string CreatePushSubscription = nameof(CreatePushSubscription);
+    public const string DeletePushSubscription = nameof(DeletePushSubscription);
+
     public static AuthorizationBuilder AddNotificationsPolicies(this AuthorizationBuilder builder)
     {
         builder
@@ -23,7 +26,9 @@ public static partial class Policies
         builder
             .AddEstudPolicy(GetNotifications)
             .AddEstudPolicy(MarkNotificationsAsViewed)
-            .AddEstudPolicy(GetUnreadNotificationsCount);
+            .AddEstudPolicy(GetUnreadNotificationsCount)
+            .AddEstudPolicy(CreatePushSubscription)
+            .AddEstudPolicy(DeletePushSubscription);
 
         return builder;
     }

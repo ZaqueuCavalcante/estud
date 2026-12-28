@@ -8,6 +8,7 @@ const config = useRuntimeConfig()
 const loggingOut = useState('loggingOut', () => false)
 
 const { canInstall, install } = usePwaInstall()
+const { status: pushStatus, releaseDevice } = usePushNotifications()
 
 const isMobile = useIsMobile()
 const toast = useToast()
@@ -76,6 +77,7 @@ async function onRemovePhoto() {
 async function logout() {
   loggingOut.value = true
   try {
+    await releaseDevice()
     await $fetch(`${config.public.backendUrl}/identity/logout`, {
       method: 'POST',
       credentials: 'include',
@@ -152,6 +154,10 @@ async function logout() {
             </span>
           </div>
         </div>
+      </div>
+
+      <div v-if="pushStatus !== 'unavailable'" class="border-t border-default py-1 sm:px-4">
+        <PwaPushSetting />
       </div>
 
       <div class="flex flex-wrap justify-end gap-2 border-t border-default px-6 py-3 sm:px-8">

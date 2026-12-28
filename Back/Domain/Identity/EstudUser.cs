@@ -13,6 +13,7 @@ public class EstudUser : IdentityUser<int>
 
     public Institution? Institution { get; set; }
     public List<UserNotification> Notifications { get; set; } = [];
+    public List<PushSubscription> PushSubscriptions { get; set; } = [];
 
     public EstudUser() { }
 

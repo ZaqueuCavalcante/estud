@@ -5,6 +5,7 @@ public static class SettingsConfigs
     public static void AddSettingsConfigs(this WebApplicationBuilder builder)
     {
         builder.Services.AddSingleton<DnsSettings>();
+        builder.Services.AddSingleton<PushSettings>();
         builder.Services.AddSingleton<AuthSettings>();
         builder.Services.AddSingleton<EmailSettings>();
         builder.Services.AddSingleton<StorageSettings>();

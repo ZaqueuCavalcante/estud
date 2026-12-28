@@ -12,7 +12,20 @@ Continuação do [Pwa.md](Pwa.md), que deixou push fora do escopo.
 - **Web Push padrão (VAPID)**, sem Firebase nem OneSignal: um código só para Android e iPhone.
 - Código, texto e destino do toque são iguais nos dois. Instalação, ícone e som dependem do sistema.
 
-## O que já existe
+## Configuração
+
+Gerar um par de chaves por ambiente com `npx web-push generate-vapid-keys` e definir:
+
+| Serviço | Variável | Valor |
+|---|---|---|
+| Back | `Push__PublicKey` | Chave pública |
+| Back | `Push__PrivateKey` | Chave privada (segredo) |
+| Web | `NUXT_PUBLIC_VAPID_PUBLIC_KEY` | A mesma chave pública |
+
+Sem as chaves o sistema funciona normalmente: o app não oferece push e o back não envia. Criar a tabela
+`push_subscriptions` antes de definir as chaves.
+
+## O que já existia
 
 | Peça | Situação |
 |---|---|
@@ -20,7 +33,7 @@ Continuação do [Pwa.md](Pwa.md), que deixou push fora do escopo.
 | `CommandsProcessor` | Pronto: fila com retry. É disparado na hora, sem esperar o polling de 60 s |
 | Origens | 3 enviam a usuários existentes: atividade nova, atividade alterada e aviso da gestão |
 | PWA | Instalável, com guia do iPhone, `isRunningAsApp()` e service worker gerado |
-| Inscrição de aparelho, chaves VAPID, envio e evento `push` | Não existem |
+| Inscrição de aparelho, chaves VAPID, envio e evento `push` | Não existiam |
 
 ## Opções
 
@@ -65,7 +78,7 @@ compartilhado.
 **Envio**
 
 - Pacote `Lib.Net.Http.WebPush` 3.3.1 (MIT).
-- Chaves VAPID em `PushSettings`. A privada fica só nas variáveis da Railway. **Trocar o par invalida todas as
+- Chaves VAPID em `PushSettings`. **Trocar o par invalida todas as
   inscrições**, então dev e produção têm pares diferentes, e o de produção precisa de backup.
 - `SendPushNotificationCommand(notificationId)` divide os destinatários em lotes de 100 aparelhos, um comando filho
   por lote, com envios em paralelo. O processador executa um comando por vez: enviar um a um travaria os e-mails.
@@ -82,14 +95,11 @@ de push (Google, Apple, Mozilla e Microsoft); sem isso, qualquer usuário faz o 
 
 ### Service worker
 
-O `generateSW` atual não aceita código próprio, e a versão instalada (`@vite-pwa/workbox-build` 8.0.15) **não tem
+O `generateSW` não aceita código próprio, e a versão instalada (`@vite-pwa/workbox-build` 8.0.15) **não tem
 mais a opção `importScripts`**, que é a receita comum. A saída é `strategies: "buildSW"` com
 `Web/service-worker/sw.ts`, e `@vite-pwa/workbox-swkit` como dependência direta.
 
-Testado numa cópia descartável: o build passa, o arquivo continua sendo `/sw.js` e o `push` entra nele. As fontes do
-Google foram desligadas por limite de rede do ambiente. Falta testar no navegador e em aparelho.
-
-O `sw.ts` precisa repetir as regras de hoje: tela sem internet, `/api/` fora e `registerType: "prompt"`.
+O `sw.ts` repete as regras que o `generateSW` tinha: tela sem internet, `/api/` fora e `registerType: "prompt"`.
 
 ### Arquivos
 
@@ -97,8 +107,9 @@ O `sw.ts` precisa repetir as regras de hoje: tela sem internet, `/api/` fora e `
 |---|---|
 | `service-worker/sw.ts` | Regras atuais, `push` e `notificationclick` |
 | `composables/usePushNotifications.ts` | Estado, ativar, desativar e reenviar a inscrição |
+| `composables/usePushNavigation.ts` | Abre o destino do toque e marca a notificação como lida |
 | `components/pwa/PushBanner.vue` | Convite depois de instalar, com a mesma regra de dispensa do `InstallBanner` |
-| `pages/more.vue` e `pages/account/index.vue` | Liga e desliga; se bloqueado, explica como liberar nos ajustes |
+| `components/pwa/PushSetting.vue` | Liga e desliga em `/more` e `/account`; se bloqueado, explica como liberar nos ajustes |
 | `public/pwa/badge-96.png` | Ícone monocromático da barra de status do Android |
 
 - A chave pública VAPID fica no `runtimeConfig.public`. Buscá-la por HTTP depois do toque pode fazer o iPhone recusar
@@ -118,7 +129,7 @@ JSON no formato do Declarative Web Push, que o iOS 18.4+ mostra sem rodar o serv
   "notification": {
     "title": "Nova atividade",
     "body": "Banco de Dados: Lista 3",
-    "navigate": "https://estud.com.br/classes/186/activities/26",
+    "navigate": "https://estud.com.br/classes/186/activities/26?push=123",
     "tag": "notification-123"
   }
 }
@@ -127,17 +138,10 @@ JSON no formato do Declarative Web Push, que o iOS 18.4+ mostra sem rodar o serv
 ## Login e logout
 
 - **Logout**: remover a inscrição antes de sair. Sem isso, o próximo a usar o aparelho recebe avisos de outra pessoa.
-- **Sessão expirada**: dura cerca de 4 dias e não renova. O push continua chegando, mas o toque cai na landing e o
-  destino se perde. O `policy.global.ts` precisa guardar a rota e voltar para ela depois do login.
+- **Sessão expirada**: dura cerca de 4 dias e não renova. O push continua chegando, e sem cuidado o toque
+  cairia na landing. Por isso o `policy.global.ts`
+  guarda a rota num cookie de 10 minutos e volta para ela depois do login, inclusive por Google e SSO.
 - **Tela bloqueada**: título e texto ficam visíveis. Quando houver push de nota ou frequência, não incluir o valor.
-
-## Entrega
-
-1. **Back**: migration, endpoints, settings, comando de envio, fake de serviço de push em `Fakes/` e testes.
-2. **Service worker próprio**: troca para `buildSW` sem mudar comportamento, para isolar o risco.
-3. **Push no front**: `push`, `notificationclick`, composable, convite, liga e desliga, logout e volta pós-login.
-
-As chaves de produção precisam estar na Railway antes do deploy do PR 1.
 
 ## Testes
 
@@ -162,12 +166,11 @@ enfileiram o envio.
 - **Toque no iPhone**: há relatos de versões antigas do iOS abrindo a tela inicial em vez do link.
 - **`buildSW` é pouco usado**, e o service worker passa a ser código nosso.
 
-## Decisões em aberto
+## Decisões
 
-1. **Oferecer só no app instalado?** Sugestão: sim. É o que deixa os dois sistemas iguais; o custo é não oferecer no
-   navegador do Android nem no desktop.
-2. **Quais tipos enviam push?** Sugestão: os 3 atuais. Se "Atividade alterada" incomodar, criar preferência por tipo.
-3. **Aumentar a sessão?** Sugestão: voltar ao destino após o login agora e decidir a duração à parte.
+1. **Só no app instalado**, nos dois sistemas.
+2. **Os 3 tipos de notificação enviam push.** Se "Atividade alterada" incomodar, criar preferência por tipo.
+3. **Gestores não veem a opção**, porque hoje nenhuma notificação é enviada a eles.
 
 ## Fontes
 
@@ -176,4 +179,4 @@ enfileiram o envio.
 - [WebKit 263687: toque abre a raiz do app](https://bugs.webkit.org/show_bug.cgi?id=263687)
 
 As fontes foram consultadas pelos resumos da busca, porque o ambiente bloqueia esses sites. Conferir o formato do
-payload na especificação antes do PR 3.
+payload na especificação.

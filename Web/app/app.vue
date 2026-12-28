@@ -28,6 +28,9 @@ useEventListener('keydown', (e: KeyboardEvent) => {
 
 const { unreadCount } = useNotifications()
 
+usePushNotifications()
+usePushNavigation()
+
 const route = useRoute()
 
 useHead(() => {

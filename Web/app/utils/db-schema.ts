@@ -625,6 +625,26 @@ export const dbSchema: DbTable[] = [
     ],
   },
   {
+    table: "push_subscriptions",
+    entity: "PushSubscription",
+    file: "Back/Database/Notifications/PushSubscriptionDbConfig.cs",
+    pk: ["id"],
+    columns: [
+      { name: "id", prop: "Id", type: "integer", clr: "int", nullable: false },
+      { name: "user_id", prop: "UserId", type: "integer", clr: "int", nullable: false },
+      { name: "endpoint", prop: "Endpoint", type: "text", clr: "string", nullable: false },
+      { name: "p256dh", prop: "P256dh", type: "text", clr: "string", nullable: false },
+      { name: "auth", prop: "Auth", type: "text", clr: "string", nullable: false },
+      { name: "created_at", prop: "CreatedAt", type: "timestamptz", clr: "DateTime", nullable: false },
+    ],
+    fks: [
+      { columns: ["user_id"], target: "users", targetEntity: "EstudUser", principal: ["id"], nav: "User", convention: false },
+    ],
+    indexes: [
+      { columns: ["endpoint"], unique: true },
+    ],
+  },
+  {
     table: "opening_hours",
     entity: "OpeningHour",
     file: "Back/Database/Campi/OpeningHourDbConfig.cs",

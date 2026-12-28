@@ -22,21 +22,25 @@ public class CreateNotificationService(EstudDbContext ctx) : IEstudService
 
         var notification = new Notification(institutionId, NotificationType.Custom, data.Title, data.Description);
 
+        var usersIds = new List<int>();
         if (data.TargetUsers is UsersGroup.All or UsersGroup.Teachers)
         {
-            await CreateNotificationFor(institutionId, notification, UserType.Teacher);
+            usersIds.AddRange(await GetUsersIds(institutionId, UserType.Teacher));
         }
         if (data.TargetUsers is UsersGroup.All or UsersGroup.Students)
         {
-            await CreateNotificationFor(institutionId, notification, UserType.Student);
+            usersIds.AddRange(await GetUsersIds(institutionId, UserType.Student));
         }
 
-        await ctx.SaveChangesAsync(notification);
+        await using var transaction = await ctx.Database.BeginTransactionAsync();
+        await ctx.AddNotificationAsync(notification, usersIds);
+        await ctx.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return new CreateNotificationOut { Id = notification.Id };
     }
 
-    private async Task CreateNotificationFor(int institutionId, Notification notification, UserType userType)
+    private async Task<List<int>> GetUsersIds(int institutionId, UserType userType)
     {
         FormattableString sql = $@"
             SELECT
@@ -51,8 +55,6 @@ public class CreateNotificationService(EstudDbContext ctx) : IEstudService
                 u.institution_id = {institutionId}
         ";
 
-        var usersIds = await ctx.Database.SqlQuery<int>(sql).ToListAsync();
-
-        usersIds.ForEach(userId => ctx.UserNotifications.Add(new UserNotification(userId, notification)));
+        return await ctx.Database.SqlQuery<int>(sql).ToListAsync();
     }
 }

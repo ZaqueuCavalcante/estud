@@ -20,3 +20,10 @@ public class InvalidNotificationDescription : EstudError
     public override string Code { get; set; } = nameof(InvalidNotificationDescription);
     public override string Message { get; set; } = "Descrição de notificação inválida.";
 }
+
+public class InvalidPushSubscription : EstudError
+{
+    public static readonly InvalidPushSubscription I = new();
+    public override string Code { get; set; } = nameof(InvalidPushSubscription);
+    public override string Message { get; set; } = "Inscrição de notificações push inválida.";
+}
