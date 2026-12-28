@@ -84,6 +84,7 @@
   <ItemGroup>
     <EmbeddedResource Include="wwwroot\api-intro.md" />
     <EmbeddedResource Include="Emails\Templates\*.html" />
+    <EmbeddedResource Include="Database\Scripts\production.sql" />
   </ItemGroup>
 
 </Project>

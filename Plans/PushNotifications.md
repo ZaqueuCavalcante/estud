@@ -22,8 +22,8 @@ Gerar um par de chaves por ambiente com `npx web-push generate-vapid-keys` e def
 | Back | `Push__PrivateKey` | Chave privada (segredo) |
 | Web | `NUXT_PUBLIC_VAPID_PUBLIC_KEY` | A mesma chave pública |
 
-Sem as chaves o sistema funciona normalmente: o app não oferece push e o back não envia. Criar a tabela
-`push_subscriptions` antes de definir as chaves.
+Sem as chaves o sistema funciona normalmente: o app não oferece push e o back não envia. A tabela
+`push_subscriptions` é criada no startup, só em produção, por `Back/Database/Scripts/production.sql`.
 
 ## O que já existia
 
