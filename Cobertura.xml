@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE coverage SYSTEM "http://cobertura.sourceforge.net/xml/coverage-04.dtd">
-<coverage line-rate="0.9891896095815834" branch-rate="0.9015966112740307" lines-covered="12719" lines-valid="12858" branches-covered="2767" branches-valid="3069" complexity="4456" version="0" timestamp="1798194153">
+<coverage line-rate="0.9889992360580596" branch-rate="0.9030110935023772" lines-covered="12946" lines-valid="13090" branches-covered="2849" branches-valid="3155" complexity="4569" version="0" timestamp="1798474592">
   <sources />
   <packages>
-    <package name="Back" line-rate="0.9892208924466989" branch-rate="0.9018425460636516" complexity="4348">
+    <package name="Back" line-rate="0.989010989010989" branch-rate="0.9030362389813908" complexity="4451">
       <classes>
         <class name="Estud.Back.Audit.AuditChange" filename="/home/runner/work/estud/estud/Back/Audit/AuditChange.cs" line-rate="1" branch-rate="1" complexity="1">
           <methods>
@@ -1051,28 +1051,32 @@
           <methods>
             <method name="AddNotificationsPolicies" signature="(Microsoft.AspNetCore.Authorization.AuthorizationBuilder)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="18" hits="2" branch="false" />
-                <line number="19" hits="2" branch="false" />
-                <line number="20" hits="2" branch="false" />
                 <line number="21" hits="2" branch="false" />
+                <line number="22" hits="2" branch="false" />
                 <line number="23" hits="2" branch="false" />
                 <line number="24" hits="2" branch="false" />
-                <line number="25" hits="2" branch="false" />
                 <line number="26" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
                 <line number="28" hits="2" branch="false" />
+                <line number="29" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="33" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="18" hits="2" branch="false" />
-            <line number="19" hits="2" branch="false" />
-            <line number="20" hits="2" branch="false" />
             <line number="21" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
             <line number="23" hits="2" branch="false" />
             <line number="24" hits="2" branch="false" />
-            <line number="25" hits="2" branch="false" />
             <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
             <line number="28" hits="2" branch="false" />
+            <line number="29" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="33" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Auth.Policies.Policies" filename="/home/runner/work/estud/estud/Back/Auth/Policies/Policies.Periods.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -3236,6 +3240,56 @@
             <line number="49" hits="2" branch="false" />
           </lines>
         </class>
+        <class name="Estud.Back.Configs.ProductionScriptConfigs" filename="/home/runner/work/estud/estud/Back/Configs/ProductionScriptConfigs.cs" line-rate="0.9375" branch-rate="0.75" complexity="5">
+          <methods>
+            <method name="ReadScript" signature="()" line-rate="1" branch-rate="1" complexity="2">
+              <lines>
+                <line number="35" hits="2" branch="false" />
+                <line number="36" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="38" hits="2" branch="false" />
+                <line number="39" hits="2" branch="false" />
+                <line number="40" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="RunProductionScript" signature="()" line-rate="0.6666666666666666" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="13" hits="2" branch="true" condition-coverage="50% (1/2)" />
+                <line number="15" hits="0" branch="false" />
+                <line number="16" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="RunProductionScript" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="20" hits="2" branch="false" />
+                <line number="21" hits="2" branch="false" />
+                <line number="24" hits="2" branch="false" />
+                <line number="25" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="13" hits="2" branch="true" condition-coverage="50% (1/2)" />
+            <line number="15" hits="0" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="20" hits="2" branch="false" />
+            <line number="21" hits="2" branch="false" />
+            <line number="24" hits="2" branch="false" />
+            <line number="25" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="35" hits="2" branch="false" />
+            <line number="36" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="38" hits="2" branch="false" />
+            <line number="39" hits="2" branch="false" />
+            <line number="40" hits="2" branch="false" />
+          </lines>
+        </class>
         <class name="Estud.Back.Configs.QuartzConfigs" filename="/home/runner/work/estud/estud/Back/Configs/QuartzConfigs.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name="AddQuartzConfigs" signature="(Microsoft.AspNetCore.Builder.WebApplicationBuilder)" line-rate="1" branch-rate="1" complexity="2">
@@ -3489,9 +3543,10 @@
                 <line number="11" hits="2" branch="false" />
                 <line number="12" hits="2" branch="false" />
                 <line number="13" hits="2" branch="false" />
-                <line number="15" hits="2" branch="false" />
-                <line number="17" hits="2" branch="false" />
+                <line number="14" hits="2" branch="false" />
+                <line number="16" hits="2" branch="false" />
                 <line number="18" hits="2" branch="false" />
+                <line number="19" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
@@ -3503,9 +3558,10 @@
             <line number="11" hits="2" branch="false" />
             <line number="12" hits="2" branch="false" />
             <line number="13" hits="2" branch="false" />
-            <line number="15" hits="2" branch="false" />
-            <line number="17" hits="2" branch="false" />
+            <line number="14" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
             <line number="18" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Converters.EstudStringEnumConverter" filename="/home/runner/work/estud/estud/Back/Converters/EstudStringEnumConverter.cs" line-rate="0.8958333333333334" branch-rate="0.9166666666666666" complexity="52">
@@ -4976,20 +5032,36 @@
             <line number="15" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Database.EstudDbContext" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Notifications.cs" line-rate="1" branch-rate="1" complexity="1">
+        <class name="Estud.Back.Database.EstudDbContext" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Notifications.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name="ConfigureNotifications" signature="(Microsoft.EntityFrameworkCore.ModelBuilder)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="13" hits="2" branch="false" />
-                <line number="14" hits="2" branch="false" />
                 <line number="15" hits="2" branch="false" />
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="18" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="AddNotificationAsync" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="13" hits="2" branch="false" />
-            <line number="14" hits="2" branch="false" />
             <line number="15" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+            <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Database.EstudDbContext" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Periods.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -5744,20 +5816,36 @@
             <line number="15" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Database.EstudDbContext&lt;TEntity&gt;" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Notifications.cs" line-rate="1" branch-rate="1" complexity="1">
+        <class name="Estud.Back.Database.EstudDbContext&lt;TEntity&gt;" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Notifications.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name="ConfigureNotifications" signature="(Microsoft.EntityFrameworkCore.ModelBuilder)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="13" hits="2" branch="false" />
-                <line number="14" hits="2" branch="false" />
                 <line number="15" hits="2" branch="false" />
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="18" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="AddNotificationAsync" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="13" hits="2" branch="false" />
-            <line number="14" hits="2" branch="false" />
             <line number="15" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+            <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Database.EstudDbContext&lt;TEntity&gt;" filename="/home/runner/work/estud/estud/Back/Database/EstudDbContext.Periods.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -6456,6 +6544,34 @@
             <line number="13" hits="2" branch="false" />
             <line number="14" hits="2" branch="false" />
             <line number="15" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Database.Notifications.PushSubscriptionDbConfig" filename="/home/runner/work/estud/estud/Back/Database/Notifications/PushSubscriptionDbConfig.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="Configure" signature="(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder&lt;Estud.Back.Domain.Notifications.PushSubscription&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="9" hits="2" branch="false" />
+                <line number="11" hits="2" branch="false" />
+                <line number="13" hits="2" branch="false" />
+                <line number="14" hits="2" branch="false" />
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="18" hits="2" branch="false" />
+                <line number="19" hits="2" branch="false" />
+                <line number="20" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="9" hits="2" branch="false" />
+            <line number="11" hits="2" branch="false" />
+            <line number="13" hits="2" branch="false" />
+            <line number="14" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
+            <line number="20" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Database.Notifications.UserNotificationDbConfig" filename="/home/runner/work/estud/estud/Back/Database/Notifications/UserNotificationDbConfig.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -8694,14 +8810,15 @@
             <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="15" hits="4" branch="false" />
-                <line number="17" hits="2" branch="false" />
+                <line number="16" hits="4" branch="false" />
+                <line number="18" hits="2" branch="false" />
               </lines>
             </method>
             <method name=".ctor" signature="(Estud.Back.Domain.Institutions.Institution, string, string, bool)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
                 <line number="15" hits="4" branch="false" />
-                <line number="17" hits="2" branch="false" />
-                <line number="19" hits="2" branch="false" />
+                <line number="16" hits="4" branch="false" />
+                <line number="18" hits="2" branch="false" />
                 <line number="20" hits="2" branch="false" />
                 <line number="21" hits="2" branch="false" />
                 <line number="22" hits="2" branch="false" />
@@ -8713,15 +8830,16 @@
                 <line number="28" hits="2" branch="false" />
                 <line number="29" hits="2" branch="false" />
                 <line number="30" hits="2" branch="false" />
-                <line number="31" hits="2" branch="true" condition-coverage="100% (2/2)" />
-                <line number="32" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="32" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="33" hits="2" branch="false" />
               </lines>
             </method>
             <method name=".ctor" signature="(int, string, string)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="15" hits="4" branch="false" />
-                <line number="17" hits="2" branch="false" />
-                <line number="19" hits="2" branch="false" />
+                <line number="16" hits="4" branch="false" />
+                <line number="18" hits="2" branch="false" />
                 <line number="20" hits="2" branch="false" />
                 <line number="21" hits="2" branch="false" />
                 <line number="22" hits="2" branch="false" />
@@ -8733,9 +8851,9 @@
                 <line number="28" hits="2" branch="false" />
                 <line number="29" hits="2" branch="false" />
                 <line number="30" hits="2" branch="false" />
-                <line number="31" hits="2" branch="true" condition-coverage="100% (2/2)" />
-                <line number="32" hits="2" branch="false" />
-                <line number="34" hits="4" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="32" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="33" hits="2" branch="false" />
                 <line number="35" hits="4" branch="false" />
                 <line number="36" hits="4" branch="false" />
                 <line number="37" hits="4" branch="false" />
@@ -8746,29 +8864,30 @@
                 <line number="42" hits="4" branch="false" />
                 <line number="43" hits="4" branch="false" />
                 <line number="44" hits="4" branch="false" />
+                <line number="45" hits="4" branch="false" />
               </lines>
             </method>
             <method name="Update" signature="(string, string)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="48" hits="2" branch="false" />
                 <line number="49" hits="2" branch="false" />
                 <line number="50" hits="2" branch="false" />
                 <line number="51" hits="2" branch="false" />
                 <line number="52" hits="2" branch="false" />
                 <line number="53" hits="2" branch="false" />
+                <line number="54" hits="2" branch="false" />
               </lines>
             </method>
             <method name="ConfirmEmail" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="57" hits="2" branch="false" />
                 <line number="58" hits="2" branch="false" />
+                <line number="59" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
           <lines>
             <line number="15" hits="4" branch="false" />
-            <line number="17" hits="2" branch="false" />
-            <line number="19" hits="2" branch="false" />
+            <line number="16" hits="4" branch="false" />
+            <line number="18" hits="2" branch="false" />
             <line number="20" hits="2" branch="false" />
             <line number="21" hits="2" branch="false" />
             <line number="22" hits="2" branch="false" />
@@ -8780,9 +8899,9 @@
             <line number="28" hits="2" branch="false" />
             <line number="29" hits="2" branch="false" />
             <line number="30" hits="2" branch="false" />
-            <line number="31" hits="2" branch="true" condition-coverage="100% (2/2)" />
-            <line number="32" hits="2" branch="false" />
-            <line number="34" hits="4" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="32" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="33" hits="2" branch="false" />
             <line number="35" hits="4" branch="false" />
             <line number="36" hits="4" branch="false" />
             <line number="37" hits="4" branch="false" />
@@ -8793,14 +8912,15 @@
             <line number="42" hits="4" branch="false" />
             <line number="43" hits="4" branch="false" />
             <line number="44" hits="4" branch="false" />
-            <line number="48" hits="2" branch="false" />
+            <line number="45" hits="4" branch="false" />
             <line number="49" hits="2" branch="false" />
             <line number="50" hits="2" branch="false" />
             <line number="51" hits="2" branch="false" />
             <line number="52" hits="2" branch="false" />
             <line number="53" hits="2" branch="false" />
-            <line number="57" hits="2" branch="false" />
+            <line number="54" hits="2" branch="false" />
             <line number="58" hits="2" branch="false" />
+            <line number="59" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Domain.Identity.EstudUserRole" filename="/home/runner/work/estud/estud/Back/Domain/Identity/EstudUserRole.cs" line-rate="1" branch-rate="1" complexity="5">
@@ -9259,11 +9379,11 @@
             <line number="39" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Domain.Notifications.Notification" filename="/home/runner/work/estud/estud/Back/Domain/Notifications/Notification.cs" line-rate="0.9818181818181818" branch-rate="1" complexity="7">
+        <class name="Estud.Back.Domain.Notifications.Notification" filename="/home/runner/work/estud/estud/Back/Domain/Notifications/Notification.cs" line-rate="1" branch-rate="1" complexity="7">
           <methods>
-            <method name=".ctor" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="15" hits="0" branch="false" />
+                <line number="15" hits="2" branch="false" />
               </lines>
             </method>
             <method name=".ctor" signature="(int, Estud.Back.Domain.Enums.NotificationType, string, string, object)" line-rate="1" branch-rate="1" complexity="1">
@@ -9342,7 +9462,7 @@
             </method>
           </methods>
           <lines>
-            <line number="15" hits="0" branch="false" />
+            <line number="15" hits="2" branch="false" />
             <line number="23" hits="2" branch="false" />
             <line number="25" hits="2" branch="false" />
             <line number="26" hits="2" branch="false" />
@@ -12508,6 +12628,26 @@
             <line number="47" hits="2" branch="false" />
             <line number="48" hits="2" branch="false" />
             <line number="49" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Errors.InvalidPushSubscription" filename="/home/runner/work/estud/estud/Back/Errors/EstudErrors.Notifications.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="26" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Errors.InvalidRoleBaseType" filename="/home/runner/work/estud/estud/Back/Errors/EstudErrors.Identity.cs" line-rate="1" branch-rate="1" complexity="2">
@@ -27927,21 +28067,21 @@
                 <line number="19" hits="2" branch="true" condition-coverage="100% (2/2)" />
                 <line number="21" hits="2" branch="false" />
                 <line number="23" hits="2" branch="false" />
-                <line number="25" hits="2" branch="true" condition-coverage="100% (6/6)" />
-                <line number="27" hits="2" branch="false" />
-                <line number="29" hits="2" branch="true" condition-coverage="100% (4/4)" />
-                <line number="31" hits="2" branch="false" />
-                <line number="34" hits="2" branch="false" />
+                <line number="25" hits="2" branch="false" />
+                <line number="26" hits="2" branch="true" condition-coverage="100% (6/6)" />
+                <line number="28" hits="2" branch="false" />
+                <line number="30" hits="2" branch="true" condition-coverage="100% (4/4)" />
+                <line number="32" hits="2" branch="false" />
+                <line number="35" hits="2" branch="false" />
                 <line number="36" hits="2" branch="false" />
                 <line number="37" hits="2" branch="false" />
+                <line number="38" hits="2" branch="false" />
+                <line number="40" hits="2" branch="false" />
+                <line number="41" hits="2" branch="false" />
               </lines>
             </method>
-            <method name="CreateNotificationFor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+            <method name="GetUsersIds" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="41" hits="2" branch="false" />
-                <line number="42" hits="2" branch="false" />
-                <line number="43" hits="2" branch="false" />
-                <line number="44" hits="2" branch="false" />
                 <line number="45" hits="2" branch="false" />
                 <line number="46" hits="2" branch="false" />
                 <line number="47" hits="2" branch="false" />
@@ -27950,9 +28090,12 @@
                 <line number="50" hits="2" branch="false" />
                 <line number="51" hits="2" branch="false" />
                 <line number="52" hits="2" branch="false" />
+                <line number="53" hits="2" branch="false" />
                 <line number="54" hits="2" branch="false" />
+                <line number="55" hits="2" branch="false" />
                 <line number="56" hits="2" branch="false" />
-                <line number="57" hits="2" branch="false" />
+                <line number="58" hits="2" branch="false" />
+                <line number="59" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
@@ -27966,17 +28109,17 @@
             <line number="19" hits="2" branch="true" condition-coverage="100% (2/2)" />
             <line number="21" hits="2" branch="false" />
             <line number="23" hits="2" branch="false" />
-            <line number="25" hits="2" branch="true" condition-coverage="100% (6/6)" />
-            <line number="27" hits="2" branch="false" />
-            <line number="29" hits="2" branch="true" condition-coverage="100% (4/4)" />
-            <line number="31" hits="2" branch="false" />
-            <line number="34" hits="2" branch="false" />
+            <line number="25" hits="2" branch="false" />
+            <line number="26" hits="2" branch="true" condition-coverage="100% (6/6)" />
+            <line number="28" hits="2" branch="false" />
+            <line number="30" hits="2" branch="true" condition-coverage="100% (4/4)" />
+            <line number="32" hits="2" branch="false" />
+            <line number="35" hits="2" branch="false" />
             <line number="36" hits="2" branch="false" />
             <line number="37" hits="2" branch="false" />
+            <line number="38" hits="2" branch="false" />
+            <line number="40" hits="2" branch="false" />
             <line number="41" hits="2" branch="false" />
-            <line number="42" hits="2" branch="false" />
-            <line number="43" hits="2" branch="false" />
-            <line number="44" hits="2" branch="false" />
             <line number="45" hits="2" branch="false" />
             <line number="46" hits="2" branch="false" />
             <line number="47" hits="2" branch="false" />
@@ -27985,9 +28128,12 @@
             <line number="50" hits="2" branch="false" />
             <line number="51" hits="2" branch="false" />
             <line number="52" hits="2" branch="false" />
+            <line number="53" hits="2" branch="false" />
             <line number="54" hits="2" branch="false" />
+            <line number="55" hits="2" branch="false" />
             <line number="56" hits="2" branch="false" />
-            <line number="57" hits="2" branch="false" />
+            <line number="58" hits="2" branch="false" />
+            <line number="59" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Features.Notifications.CreateNotification.CreateNotificationService.Validator" filename="/home/runner/work/estud/estud/Back/Features/Notifications/CreateNotification/CreateNotificationService.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -28006,6 +28152,210 @@
             <line number="11" hits="2" branch="false" />
             <line number="12" hits="2" branch="false" />
             <line number="13" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.CreatePushSubscription.CreatePushSubscriptionController" filename="/home/runner/work/estud/estud/Back/Features/Notifications/CreatePushSubscription/CreatePushSubscriptionController.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Features.Notifications.CreatePushSubscription.CreatePushSubscriptionService)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="4" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Create" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="18" hits="2" branch="false" />
+                <line number="19" hits="2" branch="false" />
+                <line number="20" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="4" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
+            <line number="20" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.CreatePushSubscription.CreatePushSubscriptionIn" filename="/home/runner/work/estud/estud/Back/Features/Notifications/CreatePushSubscription/CreatePushSubscriptionIn.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="GetExamples" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="21" hits="4" branch="false" />
+                <line number="22" hits="4" branch="false" />
+                <line number="23" hits="4" branch="false" />
+                <line number="24" hits="4" branch="false" />
+                <line number="25" hits="4" branch="false" />
+                <line number="26" hits="4" branch="false" />
+                <line number="27" hits="4" branch="false" />
+                <line number="28" hits="4" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="21" hits="4" branch="false" />
+            <line number="22" hits="4" branch="false" />
+            <line number="23" hits="4" branch="false" />
+            <line number="24" hits="4" branch="false" />
+            <line number="25" hits="4" branch="false" />
+            <line number="26" hits="4" branch="false" />
+            <line number="27" hits="4" branch="false" />
+            <line number="28" hits="4" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.CreatePushSubscription.CreatePushSubscriptionService" filename="/home/runner/work/estud/estud/Back/Features/Notifications/CreatePushSubscription/CreatePushSubscriptionService.cs" line-rate="1" branch-rate="1" complexity="14">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext, Estud.Back.Settings.PushSettings)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="5" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="9" hits="2" branch="false" />
+                <line number="11" hits="2" branch="false" />
+                <line number="12" hits="2" branch="false" />
+                <line number="13" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="14" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="15" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="HasBytes" signature="(string, int)" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+              </lines>
+            </method>
+            <method name="Create" signature="()" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="26" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="27" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="29" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="32" hits="2" branch="false" />
+                <line number="33" hits="2" branch="false" />
+                <line number="34" hits="2" branch="false" />
+                <line number="36" hits="2" branch="false" />
+                <line number="37" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="5" hits="2" branch="false" />
+            <line number="9" hits="2" branch="false" />
+            <line number="11" hits="2" branch="false" />
+            <line number="12" hits="2" branch="false" />
+            <line number="13" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="14" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="15" hits="2" branch="false" />
+            <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+            <line number="22" hits="2" branch="false" />
+            <line number="26" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="27" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="29" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="32" hits="2" branch="false" />
+            <line number="33" hits="2" branch="false" />
+            <line number="34" hits="2" branch="false" />
+            <line number="36" hits="2" branch="false" />
+            <line number="37" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.CreatePushSubscription.CreatePushSubscriptionService.Validator" filename="/home/runner/work/estud/estud/Back/Features/Notifications/CreatePushSubscription/CreatePushSubscriptionService.cs" line-rate="1" branch-rate="1" complexity="8">
+          <methods>
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="9" hits="2" branch="false" />
+                <line number="11" hits="2" branch="false" />
+                <line number="12" hits="2" branch="false" />
+                <line number="13" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="14" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="15" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="HasBytes" signature="(string, int)" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="9" hits="2" branch="false" />
+            <line number="11" hits="2" branch="false" />
+            <line number="12" hits="2" branch="false" />
+            <line number="13" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="14" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="15" hits="2" branch="false" />
+            <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.DeletePushSubscription.DeletePushSubscriptionController" filename="/home/runner/work/estud/estud/Back/Features/Notifications/DeletePushSubscription/DeletePushSubscriptionController.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Features.Notifications.DeletePushSubscription.DeletePushSubscriptionService)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="4" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Delete" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="18" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="4" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.DeletePushSubscription.DeletePushSubscriptionIn" filename="/home/runner/work/estud/estud/Back/Features/Notifications/DeletePushSubscription/DeletePushSubscriptionIn.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="GetExamples" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="11" hits="4" branch="false" />
+                <line number="12" hits="4" branch="false" />
+                <line number="13" hits="4" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="11" hits="4" branch="false" />
+            <line number="12" hits="4" branch="false" />
+            <line number="13" hits="4" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.DeletePushSubscription.DeletePushSubscriptionService" filename="/home/runner/work/estud/estud/Back/Features/Notifications/DeletePushSubscription/DeletePushSubscriptionService.cs" line-rate="1" branch-rate="1" complexity="2">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="3" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Delete" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="7" hits="2" branch="false" />
+                <line number="8" hits="2" branch="false" />
+                <line number="9" hits="2" branch="false" />
+                <line number="11" hits="2" branch="false" />
+                <line number="12" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="3" hits="2" branch="false" />
+            <line number="7" hits="2" branch="false" />
+            <line number="8" hits="2" branch="false" />
+            <line number="9" hits="2" branch="false" />
+            <line number="11" hits="2" branch="false" />
+            <line number="12" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Features.Notifications.GetInstitutionNotification.GetInstitutionNotificationController" filename="/home/runner/work/estud/estud/Back/Features/Notifications/GetInstitutionNotification/GetInstitutionNotificationController.cs" line-rate="1" branch-rate="1" complexity="2">
@@ -28838,6 +29188,298 @@
             <line number="11" hits="2" branch="false" />
             <line number="12" hits="2" branch="false" />
             <line number="13" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.PushPayload" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/PushPayload.cs" line-rate="1" branch-rate="0.75" complexity="13">
+          <methods>
+            <method name="From" signature="(Estud.Back.Domain.Notifications.Notification, Estud.Back.Settings.FrontendSettings)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="18" hits="2" branch="false" />
+                <line number="19" hits="2" branch="false" />
+                <line number="20" hits="2" branch="false" />
+                <line number="21" hits="2" branch="false" />
+                <line number="22" hits="2" branch="false" />
+                <line number="23" hits="2" branch="false" />
+                <line number="24" hits="2" branch="false" />
+                <line number="25" hits="2" branch="false" />
+                <line number="26" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="GetPath" signature="(Estud.Back.Domain.Notifications.Notification)" line-rate="1" branch-rate="0.75" complexity="8">
+              <lines>
+                <line number="32" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="33" hits="2" branch="true" condition-coverage="50% (1/2)" />
+                <line number="35" hits="2" branch="true" condition-coverage="75% (3/4)" />
+              </lines>
+            </method>
+            <method name="Truncate" signature="(string, int)" line-rate="1" branch-rate="0.75" complexity="4">
+              <lines>
+                <line number="40" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="42" hits="2" branch="false" />
+                <line number="43" hits="2" branch="true" condition-coverage="50% (1/2)" />
+                <line number="45" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="18" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
+            <line number="20" hits="2" branch="false" />
+            <line number="21" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
+            <line number="23" hits="2" branch="false" />
+            <line number="24" hits="2" branch="false" />
+            <line number="25" hits="2" branch="false" />
+            <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="32" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="33" hits="2" branch="true" condition-coverage="50% (1/2)" />
+            <line number="35" hits="2" branch="true" condition-coverage="75% (3/4)" />
+            <line number="40" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="42" hits="2" branch="false" />
+            <line number="43" hits="2" branch="true" condition-coverage="50% (1/2)" />
+            <line number="45" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.PushSender" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/PushSender.cs" line-rate="0.8148148148148148" branch-rate="1" complexity="14">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Settings.PushSettings, System.Net.Http.IHttpClientFactory, Microsoft.Extensions.Logging.ILogger&lt;Estud.Back.Features.Notifications.SendPushNotification.PushSender&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="28" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="31" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Send" signature="()" line-rate="0.8" branch-rate="1" complexity="12">
+              <lines>
+                <line number="35" hits="2" branch="false" />
+                <line number="36" hits="2" branch="false" />
+                <line number="38" hits="2" branch="false" />
+                <line number="39" hits="2" branch="false" />
+                <line number="41" hits="2" branch="false" />
+                <line number="42" hits="2" branch="false" />
+                <line number="43" hits="2" branch="false" />
+                <line number="45" hits="2" branch="false" />
+                <line number="46" hits="2" branch="false" />
+                <line number="47" hits="2" branch="false" />
+                <line number="48" hits="2" branch="false" />
+                <line number="49" hits="2" branch="false" />
+                <line number="53" hits="2" branch="false" />
+                <line number="54" hits="2" branch="false" />
+                <line number="56" hits="2" branch="false" />
+                <line number="58" hits="2" branch="true" condition-coverage="100% (6/6)" />
+                <line number="59" hits="2" branch="true" condition-coverage="100% (6/6)" />
+                <line number="61" hits="2" branch="false" />
+                <line number="62" hits="2" branch="false" />
+                <line number="64" hits="0" branch="false" />
+                <line number="66" hits="0" branch="false" />
+                <line number="68" hits="0" branch="false" />
+                <line number="70" hits="0" branch="false" />
+                <line number="71" hits="0" branch="false" />
+                <line number="73" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="28" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="35" hits="2" branch="false" />
+            <line number="36" hits="2" branch="false" />
+            <line number="38" hits="2" branch="false" />
+            <line number="39" hits="2" branch="false" />
+            <line number="41" hits="2" branch="false" />
+            <line number="42" hits="2" branch="false" />
+            <line number="43" hits="2" branch="false" />
+            <line number="45" hits="2" branch="false" />
+            <line number="46" hits="2" branch="false" />
+            <line number="47" hits="2" branch="false" />
+            <line number="48" hits="2" branch="false" />
+            <line number="49" hits="2" branch="false" />
+            <line number="53" hits="2" branch="false" />
+            <line number="54" hits="2" branch="false" />
+            <line number="56" hits="2" branch="false" />
+            <line number="58" hits="2" branch="true" condition-coverage="100% (6/6)" />
+            <line number="59" hits="2" branch="true" condition-coverage="100% (6/6)" />
+            <line number="61" hits="2" branch="false" />
+            <line number="62" hits="2" branch="false" />
+            <line number="64" hits="0" branch="false" />
+            <line number="66" hits="0" branch="false" />
+            <line number="68" hits="0" branch="false" />
+            <line number="70" hits="0" branch="false" />
+            <line number="71" hits="0" branch="false" />
+            <line number="73" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.SendPushNotificationBatchCommand" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/SendPushNotificationBatchCommand.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name=".ctor" signature="(int, System.Collections.Generic.List&lt;int&gt;, int)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="6" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="6" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.SendPushNotificationBatchCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/SendPushNotificationBatchCommand.cs" line-rate="1" branch-rate="1" complexity="12">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext, Estud.Back.Features.Notifications.SendPushNotification.PushSender, Estud.Back.Settings.FrontendSettings)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="8" hits="2" branch="false" />
+                <line number="9" hits="2" branch="false" />
+                <line number="10" hits="2" branch="false" />
+                <line number="11" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="IdsWith" signature="()" line-rate="1" branch-rate="1" complexity="2">
+              <lines>
+                <line number="36" hits="2" branch="true" condition-coverage="100% (2/2)" />
+              </lines>
+            </method>
+            <method name="Handle" signature="()" line-rate="1" branch-rate="1" complexity="8">
+              <lines>
+                <line number="19" hits="2" branch="false" />
+                <line number="22" hits="2" branch="false" />
+                <line number="23" hits="2" branch="false" />
+                <line number="24" hits="2" branch="false" />
+                <line number="25" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="32" hits="2" branch="false" />
+                <line number="33" hits="2" branch="false" />
+                <line number="34" hits="2" branch="false" />
+                <line number="36" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="38" hits="2" branch="false" />
+                <line number="39" hits="2" branch="false" />
+                <line number="42" hits="2" branch="false" />
+                <line number="43" hits="2" branch="true" condition-coverage="100% (4/4)" />
+                <line number="45" hits="2" branch="false" />
+                <line number="46" hits="2" branch="false" />
+                <line number="47" hits="2" branch="false" />
+                <line number="48" hits="2" branch="false" />
+                <line number="49" hits="2" branch="false" />
+                <line number="50" hits="2" branch="false" />
+                <line number="51" hits="2" branch="false" />
+                <line number="54" hits="2" branch="true" condition-coverage="100% (4/4)" />
+                <line number="56" hits="2" branch="false" />
+                <line number="59" hits="2" branch="false" />
+                <line number="60" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="&lt;Handle" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="33" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="8" hits="2" branch="false" />
+            <line number="9" hits="2" branch="false" />
+            <line number="10" hits="2" branch="false" />
+            <line number="11" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
+            <line number="23" hits="2" branch="false" />
+            <line number="24" hits="2" branch="false" />
+            <line number="25" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="32" hits="2" branch="false" />
+            <line number="33" hits="2" branch="false" />
+            <line number="34" hits="2" branch="false" />
+            <line number="36" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="38" hits="2" branch="false" />
+            <line number="39" hits="2" branch="false" />
+            <line number="42" hits="2" branch="false" />
+            <line number="43" hits="2" branch="true" condition-coverage="100% (4/4)" />
+            <line number="45" hits="2" branch="false" />
+            <line number="46" hits="2" branch="false" />
+            <line number="47" hits="2" branch="false" />
+            <line number="48" hits="2" branch="false" />
+            <line number="49" hits="2" branch="false" />
+            <line number="50" hits="2" branch="false" />
+            <line number="51" hits="2" branch="false" />
+            <line number="54" hits="2" branch="true" condition-coverage="100% (4/4)" />
+            <line number="56" hits="2" branch="false" />
+            <line number="59" hits="2" branch="false" />
+            <line number="60" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.SendPushNotificationCommand" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/SendPushNotificationCommand.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name=".ctor" signature="(int)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="4" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="4" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Back.Features.Notifications.SendPushNotification.SendPushNotificationCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Notifications/SendPushNotification/SendPushNotificationCommand.cs" line-rate="1" branch-rate="0.75" complexity="5">
+          <methods>
+            <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext, Estud.Back.Settings.PushSettings)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="6" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Handle" signature="()" line-rate="1" branch-rate="0.75" complexity="4">
+              <lines>
+                <line number="12" hits="2" branch="true" condition-coverage="50% (1/2)" />
+                <line number="14" hits="2" branch="false" />
+                <line number="15" hits="2" branch="false" />
+                <line number="16" hits="2" branch="false" />
+                <line number="17" hits="2" branch="false" />
+                <line number="19" hits="2" branch="false" />
+                <line number="20" hits="2" branch="false" />
+                <line number="21" hits="2" branch="false" />
+                <line number="22" hits="2" branch="false" />
+                <line number="23" hits="2" branch="false" />
+                <line number="25" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="29" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="34" hits="2" branch="false" />
+                <line number="35" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="6" hits="2" branch="false" />
+            <line number="12" hits="2" branch="true" condition-coverage="50% (1/2)" />
+            <line number="14" hits="2" branch="false" />
+            <line number="15" hits="2" branch="false" />
+            <line number="16" hits="2" branch="false" />
+            <line number="17" hits="2" branch="false" />
+            <line number="19" hits="2" branch="false" />
+            <line number="20" hits="2" branch="false" />
+            <line number="21" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
+            <line number="23" hits="2" branch="false" />
+            <line number="25" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="29" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="34" hits="2" branch="false" />
+            <line number="35" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Features.Periods.CreateAcademicPeriod.CreateAcademicPeriodController" filename="/home/runner/work/estud/estud/Back/Features/Periods/CreateAcademicPeriod/CreateAcademicPeriodController.cs" line-rate="1" branch-rate="1" complexity="2">
@@ -33700,14 +34342,14 @@
             <line number="6" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Features.Teachers.CreateClassActivity.CreateNewClassActivityNotificationCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Teachers/CreateClassActivity/CreateNewClassActivityNotificationCommand.cs" line-rate="1" branch-rate="1" complexity="3">
+        <class name="Estud.Back.Features.Teachers.CreateClassActivity.CreateNewClassActivityNotificationCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Teachers/CreateClassActivity/CreateNewClassActivityNotificationCommand.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="8" hits="2" branch="false" />
               </lines>
             </method>
-            <method name="Handle" signature="()" line-rate="1" branch-rate="1" complexity="2">
+            <method name="Handle" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="12" hits="2" branch="false" />
                 <line number="13" hits="2" branch="false" />
@@ -33730,10 +34372,8 @@
                 <line number="34" hits="2" branch="false" />
                 <line number="35" hits="2" branch="false" />
                 <line number="36" hits="2" branch="false" />
-                <line number="38" hits="2" branch="true" condition-coverage="100% (2/2)" />
-                <line number="40" hits="2" branch="false" />
-                <line number="43" hits="2" branch="false" />
-                <line number="44" hits="2" branch="false" />
+                <line number="38" hits="2" branch="false" />
+                <line number="39" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
@@ -33760,10 +34400,8 @@
             <line number="34" hits="2" branch="false" />
             <line number="35" hits="2" branch="false" />
             <line number="36" hits="2" branch="false" />
-            <line number="38" hits="2" branch="true" condition-coverage="100% (2/2)" />
-            <line number="40" hits="2" branch="false" />
-            <line number="43" hits="2" branch="false" />
-            <line number="44" hits="2" branch="false" />
+            <line number="38" hits="2" branch="false" />
+            <line number="39" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Features.Teachers.CreateClassActivityFile.CreateClassActivityFileController" filename="/home/runner/work/estud/estud/Back/Features/Teachers/CreateClassActivityFile/CreateClassActivityFileController.cs" line-rate="1" branch-rate="1" complexity="2">
@@ -36964,14 +37602,14 @@
             <line number="6" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Features.Teachers.UpdateClassActivity.CreateUpdatedClassActivityNotificationCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Teachers/UpdateClassActivity/CreateUpdatedClassActivityNotificationCommand.cs" line-rate="1" branch-rate="1" complexity="3">
+        <class name="Estud.Back.Features.Teachers.UpdateClassActivity.CreateUpdatedClassActivityNotificationCommandHandler" filename="/home/runner/work/estud/estud/Back/Features/Teachers/UpdateClassActivity/CreateUpdatedClassActivityNotificationCommand.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
             <method name=".ctor" signature="(Estud.Back.Database.EstudDbContext)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="8" hits="2" branch="false" />
               </lines>
             </method>
-            <method name="Handle" signature="()" line-rate="1" branch-rate="1" complexity="2">
+            <method name="Handle" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="12" hits="2" branch="false" />
                 <line number="13" hits="2" branch="false" />
@@ -36990,10 +37628,8 @@
                 <line number="29" hits="2" branch="false" />
                 <line number="30" hits="2" branch="false" />
                 <line number="31" hits="2" branch="false" />
-                <line number="33" hits="2" branch="true" condition-coverage="100% (2/2)" />
-                <line number="35" hits="2" branch="false" />
-                <line number="38" hits="2" branch="false" />
-                <line number="39" hits="2" branch="false" />
+                <line number="33" hits="2" branch="false" />
+                <line number="34" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
@@ -37016,10 +37652,8 @@
             <line number="29" hits="2" branch="false" />
             <line number="30" hits="2" branch="false" />
             <line number="31" hits="2" branch="false" />
-            <line number="33" hits="2" branch="true" condition-coverage="100% (2/2)" />
-            <line number="35" hits="2" branch="false" />
-            <line number="38" hits="2" branch="false" />
-            <line number="39" hits="2" branch="false" />
+            <line number="33" hits="2" branch="false" />
+            <line number="34" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Back.Features.Teachers.UpdateClassActivity.UpdateClassActivityController" filename="/home/runner/work/estud/estud/Back/Features/Teachers/UpdateClassActivity/UpdateClassActivityController.cs" line-rate="1" branch-rate="1" complexity="2">
@@ -40120,6 +40754,68 @@
             <line number="19" hits="2" branch="false" />
           </lines>
         </class>
+        <class name="Estud.Back.Settings.PushSettings" filename="/home/runner/work/estud/estud/Back/Settings/PushSettings.cs" line-rate="1" branch-rate="1" complexity="19">
+          <methods>
+            <method name="get_Enabled" signature="()" line-rate="1" branch-rate="1" complexity="2">
+              <lines>
+                <line number="26" hits="4" branch="true" condition-coverage="100% (2/2)" />
+              </lines>
+            </method>
+            <method name=".ctor" signature="(Microsoft.Extensions.Configuration.IConfiguration)" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="28" hits="4" branch="false" />
+                <line number="30" hits="4" branch="false" />
+                <line number="32" hits="4" branch="true" condition-coverage="100% (4/4)" />
+                <line number="34" hits="4" branch="false" />
+                <line number="35" hits="4" branch="false" />
+                <line number="36" hits="4" branch="false" />
+                <line number="38" hits="4" branch="false" />
+              </lines>
+            </method>
+            <method name="IsAllowedEndpoint" signature="(string)" line-rate="1" branch-rate="1" complexity="12">
+              <lines>
+                <line number="45" hits="4" branch="true" condition-coverage="100% (4/4)" />
+                <line number="47" hits="4" branch="true" condition-coverage="100% (2/2)" />
+                <line number="48" hits="4" branch="true" condition-coverage="100% (6/6)" />
+                <line number="50" hits="4" branch="true" condition-coverage="100% (2/2)" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="5" hits="4" branch="false" />
+                <line number="6" hits="4" branch="false" />
+                <line number="7" hits="4" branch="false" />
+                <line number="8" hits="4" branch="false" />
+                <line number="9" hits="4" branch="false" />
+                <line number="10" hits="4" branch="false" />
+                <line number="11" hits="4" branch="false" />
+                <line number="12" hits="4" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="5" hits="4" branch="false" />
+            <line number="6" hits="4" branch="false" />
+            <line number="7" hits="4" branch="false" />
+            <line number="8" hits="4" branch="false" />
+            <line number="9" hits="4" branch="false" />
+            <line number="10" hits="4" branch="false" />
+            <line number="11" hits="4" branch="false" />
+            <line number="12" hits="4" branch="false" />
+            <line number="26" hits="4" branch="true" condition-coverage="100% (2/2)" />
+            <line number="28" hits="4" branch="false" />
+            <line number="30" hits="4" branch="false" />
+            <line number="32" hits="4" branch="true" condition-coverage="100% (4/4)" />
+            <line number="34" hits="4" branch="false" />
+            <line number="35" hits="4" branch="false" />
+            <line number="36" hits="4" branch="false" />
+            <line number="38" hits="4" branch="false" />
+            <line number="45" hits="4" branch="true" condition-coverage="100% (4/4)" />
+            <line number="47" hits="4" branch="true" condition-coverage="100% (2/2)" />
+            <line number="48" hits="4" branch="true" condition-coverage="100% (6/6)" />
+            <line number="50" hits="4" branch="true" condition-coverage="100% (2/2)" />
+          </lines>
+        </class>
         <class name="Estud.Back.Settings.RateLimitingSettings" filename="/home/runner/work/estud/estud/Back/Settings/RateLimitingSettings.cs" line-rate="1" branch-rate="1" complexity="1">
           <methods>
             <method name=".ctor" signature="(Microsoft.Extensions.Configuration.IConfiguration)" line-rate="1" branch-rate="1" complexity="1">
@@ -40156,12 +40852,12 @@
             <line number="22" hits="2" branch="false" />
           </lines>
         </class>
-        <class name="Estud.Back.Settings.SettingsBase" filename="/home/runner/work/estud/estud/Back/Settings/SettingsBase.cs" line-rate="1" branch-rate="0.5" complexity="4">
+        <class name="Estud.Back.Settings.SettingsBase" filename="/home/runner/work/estud/estud/Back/Settings/SettingsBase.cs" line-rate="1" branch-rate="0.75" complexity="4">
           <methods>
-            <method name="RequireNonEmpty" signature="(string, string)" line-rate="1" branch-rate="0.5" complexity="2">
+            <method name="RequireNonEmpty" signature="(string, string)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="9" hits="2" branch="true" condition-coverage="50% (1/2)" />
-                <line number="10" hits="2" branch="false" />
+                <line number="9" hits="4" branch="true" condition-coverage="100% (2/2)" />
+                <line number="10" hits="4" branch="false" />
               </lines>
             </method>
             <method name="RequirePositive" signature="(int, string)" line-rate="1" branch-rate="0.5" complexity="2">
@@ -40172,8 +40868,8 @@
             </method>
           </methods>
           <lines>
-            <line number="9" hits="2" branch="true" condition-coverage="50% (1/2)" />
-            <line number="10" hits="2" branch="false" />
+            <line number="9" hits="4" branch="true" condition-coverage="100% (2/2)" />
+            <line number="10" hits="4" branch="false" />
             <line number="14" hits="2" branch="true" condition-coverage="50% (1/2)" />
             <line number="15" hits="2" branch="false" />
           </lines>
@@ -40386,7 +41082,7 @@
         </class>
         <class name="Program" filename="/home/runner/work/estud/estud/Back/Program.cs" line-rate="1" branch-rate="1" complexity="1">
           <methods>
-            <method name="&lt;Main&gt;$" signature="(string[])" line-rate="1" branch-rate="1" complexity="1">
+            <method name="&lt;Main&gt;$" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
                 <line number="1" hits="2" branch="false" />
                 <line number="3" hits="2" branch="false" />
@@ -40425,6 +41121,7 @@
                 <line number="49" hits="2" branch="false" />
                 <line number="51" hits="2" branch="false" />
                 <line number="53" hits="2" branch="false" />
+                <line number="55" hits="2" branch="false" />
               </lines>
             </method>
           </methods>
@@ -40466,11 +41163,12 @@
             <line number="49" hits="2" branch="false" />
             <line number="51" hits="2" branch="false" />
             <line number="53" hits="2" branch="false" />
+            <line number="55" hits="2" branch="false" />
           </lines>
         </class>
       </classes>
     </package>
-    <package name="Fakes" line-rate="0.9875518672199171" branch-rate="0.8928571428571429" complexity="108">
+    <package name="Fakes" line-rate="0.9884169884169884" branch-rate="0.9021739130434783" complexity="118">
       <classes>
         <class name="Estud.Fakes.Brevo.BrevoFakeEmail" filename="/home/runner/work/estud/estud/Fakes/Brevo/BrevoFakeMailbox.cs" line-rate="1" branch-rate="1" complexity="1">
           <methods>
@@ -41060,6 +41758,64 @@
             <line number="14" hits="2" branch="true" condition-coverage="100% (2/2)" />
             <line number="15" hits="2" branch="false" />
             <line number="17" hits="2" branch="false" />
+          </lines>
+        </class>
+        <class name="Estud.Fakes.Push.PushServiceController" filename="/home/runner/work/estud/estud/Fakes/Push/PushServiceController.cs" line-rate="1" branch-rate="1" complexity="10">
+          <methods>
+            <method name="GetMessages" signature="(string)" line-rate="1" branch-rate="1" complexity="2">
+              <lines>
+                <line number="39" hits="2" branch="true" condition-coverage="100% (2/2)" />
+              </lines>
+            </method>
+            <method name="SetResponses" signature="(string, System.Collections.Generic.List&lt;int&gt;)" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="45" hits="2" branch="false" />
+                <line number="46" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name=".cctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="13" hits="2" branch="false" />
+                <line number="14" hits="2" branch="false" />
+              </lines>
+            </method>
+            <method name="Receive" signature="()" line-rate="1" branch-rate="1" complexity="6">
+              <lines>
+                <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+                <line number="21" hits="2" branch="false" />
+                <line number="22" hits="2" branch="false" />
+                <line number="24" hits="2" branch="true" condition-coverage="100% (2/2)" />
+                <line number="25" hits="2" branch="false" />
+                <line number="26" hits="2" branch="false" />
+                <line number="27" hits="2" branch="false" />
+                <line number="28" hits="2" branch="false" />
+                <line number="29" hits="2" branch="false" />
+                <line number="30" hits="2" branch="false" />
+                <line number="31" hits="2" branch="false" />
+                <line number="33" hits="2" branch="false" />
+                <line number="34" hits="2" branch="false" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="13" hits="2" branch="false" />
+            <line number="14" hits="2" branch="false" />
+            <line number="19" hits="2" branch="true" condition-coverage="100% (4/4)" />
+            <line number="21" hits="2" branch="false" />
+            <line number="22" hits="2" branch="false" />
+            <line number="24" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="25" hits="2" branch="false" />
+            <line number="26" hits="2" branch="false" />
+            <line number="27" hits="2" branch="false" />
+            <line number="28" hits="2" branch="false" />
+            <line number="29" hits="2" branch="false" />
+            <line number="30" hits="2" branch="false" />
+            <line number="31" hits="2" branch="false" />
+            <line number="33" hits="2" branch="false" />
+            <line number="34" hits="2" branch="false" />
+            <line number="39" hits="2" branch="true" condition-coverage="100% (2/2)" />
+            <line number="45" hits="2" branch="false" />
+            <line number="46" hits="2" branch="false" />
           </lines>
         </class>
         <class name="Estud.Fakes.SocialLogin.Google.Authorize.GoogleAuthorizeController" filename="/home/runner/work/estud/estud/Fakes/SocialLogin/Google/Authorize/GoogleAuthorizeController.cs" line-rate="1" branch-rate="1" complexity="6">
