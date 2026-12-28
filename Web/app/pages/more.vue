@@ -2,6 +2,7 @@
 const { account } = useUserAccount()
 const { moreGroups } = useMobileNav()
 const { canInstall, install } = usePwaInstall()
+const { status: pushStatus } = usePushNotifications()
 
 const rowClass = 'flex w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-elevated/50 active:bg-elevated'
 const listClass = 'mt-2 divide-y divide-default overflow-hidden rounded-xl bg-default ring ring-default'
@@ -61,6 +62,9 @@ const listClass = 'mt-2 divide-y divide-default overflow-hidden rounded-xl bg-de
                   </span>
                   <span class="min-w-0 flex-1 truncate font-medium text-highlighted">Instalar app</span>
                 </button>
+              </li>
+              <li v-if="pushStatus !== 'unavailable'">
+                <PwaPushSetting />
               </li>
               <li>
                 <NuxtLink to="/docs" :class="rowClass">

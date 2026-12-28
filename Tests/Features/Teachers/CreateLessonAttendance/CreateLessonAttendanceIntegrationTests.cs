@@ -95,7 +95,7 @@ public partial class IntegrationTests
     {
         // Arrange
         var director = await _back.LoggedAsDirector();
-        var period = await director.ShortcutGetLastAcademicPeriod();
+        var period = await director.CreateAcademicPeriod($"{DateTime.UtcNow.Year + 1}.1").Success();
         var @class = await director.ShortcutCreateStartedClass(students: [], periodId: period.Id);
 
         var teacherClient = await _back.LoginAs(@class.TeacherEmail);

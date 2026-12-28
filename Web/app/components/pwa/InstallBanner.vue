@@ -1,48 +1,17 @@
 <script setup lang="ts">
-const DELAY_MS = 30_000
 const POLL_MS = 2_000
 const GIVE_UP_MS = 60_000
 const NOTICE_MS = 6_000
 
-const route = useRoute()
-const router = useRouter()
-const { account } = useUserAccount()
-const { isAndroid, canInstall, needsIosGuide, iosGuideOpen, install, dismissBanner, isBannerDismissed } = usePwaInstall()
-
-const released = ref(false)
-const dismissed = ref(true)
-
-const { start: startDelay } = useTimeoutFn(() => {
-  released.value = true
-}, DELAY_MS, { immediate: false })
-
-onMounted(() => {
-  dismissed.value = isBannerDismissed()
-  startDelay()
-})
-
-const removeHook = router.afterEach((to, from) => {
-  if (to.path !== from.path) released.value = true
-})
-onBeforeUnmount(removeHook)
-
-// Nessas telas o botão de salvar fica no fim da página, embaixo do banner.
-const onFormPage = computed(() => /^\/classes\/[^/]+\/(lessons|activities)/.test(route.path))
+const { ready, dismiss } = usePwaBanner('estud-pwa-banner')
+const { isAndroid, canInstall, needsIosGuide, iosGuideOpen, install } = usePwaInstall()
 
 const visible = computed(() =>
   canInstall.value
   && (isAndroid.value || needsIosGuide.value)
-  && (account.value?.userType === 'Student' || account.value?.userType === 'Teacher')
-  && released.value
-  && !dismissed.value
+  && ready.value
   && !iosGuideOpen.value
-  && !onFormPage.value
 )
-
-function dismiss() {
-  dismissBanner()
-  dismissed.value = true
-}
 
 watch(iosGuideOpen, (isOpen) => {
   if (!isOpen) dismiss()
@@ -169,23 +138,3 @@ useEventListener(() => import.meta.client ? document : null, 'visibilitychange',
     </aside>
   </Transition>
 </template>
-
-<style scoped>
-.pwa-banner-enter-active,
-.pwa-banner-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.pwa-banner-enter-from,
-.pwa-banner-leave-to {
-  opacity: 0;
-  transform: translateY(1.5rem);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pwa-banner-enter-from,
-  .pwa-banner-leave-to {
-    transform: none;
-  }
-}
-</style>

@@ -1,6 +1,8 @@
 using System.Net.Http.Json;
 using Estud.Back.Features.Notifications.GetNotifications;
 using Estud.Back.Features.Notifications.CreateNotification;
+using Estud.Back.Features.Notifications.CreatePushSubscription;
+using Estud.Back.Features.Notifications.DeletePushSubscription;
 using Estud.Back.Features.Notifications.MarkNotificationsAsViewed;
 using Estud.Back.Features.Notifications.GetInstitutionNotification;
 using Estud.Back.Features.Notifications.GetInstitutionNotifications;
@@ -68,6 +70,28 @@ public partial class TestsHttpClient
     ) {
         var data = new MarkNotificationsAsViewedIn { MarkAll = markAll, NotificationId = notificationId };
         var response = await http.PutAsJsonAsync("notifications/mark-as-viewed", data);
+        return await response.Resolve<SuccessOut>();
+    }
+
+    public async Task<OneOf<SuccessOut, ErrorOut>> CreatePushSubscription(string endpoint, string p256dh, string auth)
+    {
+        var data = new CreatePushSubscriptionIn { Endpoint = endpoint, P256dh = p256dh, Auth = auth };
+        var response = await http.PostAsJsonAsync("notifications/push-subscriptions", data);
+        return await response.Resolve<SuccessOut>();
+    }
+
+    public async Task<OneOf<SuccessOut, ErrorOut>> CreatePushSubscription(PushDevice device)
+    {
+        return await CreatePushSubscription(device.Endpoint, device.P256dh, device.Auth);
+    }
+
+    public async Task<OneOf<SuccessOut, ErrorOut>> DeletePushSubscription(string endpoint)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Delete, "notifications/push-subscriptions")
+        {
+            Content = JsonContent.Create(new DeletePushSubscriptionIn { Endpoint = endpoint }),
+        };
+        var response = await http.SendAsync(request);
         return await response.Resolve<SuccessOut>();
     }
 }

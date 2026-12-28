@@ -7,6 +7,8 @@ export default defineNuxtConfig({
     internalBackendUrl: "",
     public: {
       backendUrl: "",
+      // Par da Push:PrivateKey do backend. Vazia, o app não oferece notificações push.
+      vapidPublicKey: "",
     },
   },
 
@@ -107,25 +109,13 @@ export default defineNuxtConfig({
         { platform: "webapp", url: "https://estud.com.br/manifest.webmanifest" },
       ],
     },
-    generateSW: {
+    strategies: "buildSW",
+    buildSW: {
+      swSrc: "~~/service-worker/sw.ts",
       // O módulo procura por _payload.json quando há rota pré-renderizada (@nuxt/content),
       // e o build quebra se nenhum existir.
       globStrict: false,
-      navigateFallback: null,
       globPatterns: ["offline/index.html", "pwa/*.png"],
-      runtimeCaching: [
-        {
-          // Os logins com Google e SSO navegam por /api: um callback lento cairia na tela
-          // "Sem internet" com o código de login já consumido.
-          urlPattern: ({ request, url }) =>
-            request.mode === "navigate" && !url.pathname.startsWith("/api/"),
-          handler: "NetworkOnly",
-          options: {
-            networkTimeoutSeconds: 10,
-            precacheFallback: { fallbackURL: "/offline" },
-          },
-        },
-      ],
     },
     client: {
       installPrompt: true,

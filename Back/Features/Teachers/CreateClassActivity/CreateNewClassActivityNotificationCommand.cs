@@ -33,12 +33,7 @@ public class CreateNewClassActivityNotificationCommandHandler(EstudDbContext ctx
             @class.Discipline.Name,
             activity.Title
         );
-        ctx.Add(notification);
-
-        foreach (var userId in userIds)
-        {
-            ctx.Add(new UserNotification(userId, notification));
-        }
+        await ctx.AddNotificationAsync(notification, userIds, parentId: commandId);
 
         return EstudSuccess.I;
     }

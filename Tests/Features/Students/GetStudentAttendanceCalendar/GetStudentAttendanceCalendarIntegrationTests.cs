@@ -95,19 +95,19 @@ public partial class IntegrationTests
         // Arrange
         var director = await _back.LoggedAsDirector();
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
-        var year = today.Year;
+        // O ano corrente não serve: no começo dele faltam aulas passadas e, no fim, aulas futuras
+        var lastYear = DateTime.UtcNow.Year - 1;
+        var nextYear = DateTime.UtcNow.Year + 1;
+        var lastYearPeriod = await director.CreateAcademicPeriod($"{lastYear}.1").Success();
+        var nextYearPeriod = await director.CreateAcademicPeriod($"{nextYear}.1").Success();
 
-        var periods = await director.GetAcademicPeriods().Success();
-        var period = periods.Items.First(x => today >= x.StartAt && today <= x.EndAt);
-
-        await director.CreateEnrollmentPeriod(startAt: today.AddDays(-2), endAt: today.AddDays(2));
-
-        var @class = await director.ShortcutCreateStartedClass(periodId: period.Id);
+        var @class = await director.ShortcutCreateStartedClass(periodId: lastYearPeriod.Id);
         var studentId = @class.StudentIds[0];
+        var futureClass = await director.ShortcutCreateStartedClass(students: [studentId], periodId: nextYearPeriod.Id);
 
         // Aulas do aluno (segundas-feiras do período), em ordem cronológica
         List<(int Id, DateOnly Date)> lessons;
+        DateOnly futureLessonDate;
         await using (var ctx = _back.GetDbContext())
         {
             var rows = await ctx.ClassLessons.AsNoTracking()
@@ -116,12 +116,17 @@ public partial class IntegrationTests
                 .Select(l => new { l.Id, l.Date })
                 .ToListAsync();
             lessons = rows.Select(r => (r.Id, r.Date)).ToList();
+
+            futureLessonDate = await ctx.ClassLessons.AsNoTracking()
+                .Where(l => l.ClassId == futureClass.Id)
+                .OrderBy(l => l.Number)
+                .Select(l => l.Date)
+                .FirstAsync();
         }
 
-        var pastLessons = lessons.FindAll(l => l.Date < today);
-        var presentLesson = pastLessons[0];
-        var absentLesson = pastLessons[1];
-        var futureLesson = lessons.First(l => l.Date > today);
+        var presentLesson = lessons[0];
+        var absentLesson = lessons[1];
+        var pendingLesson = lessons[2];
 
         // Professor lança a frequência das duas primeiras aulas
         var teacherClient = await _back.LoginAs(@class.TeacherEmail);
@@ -131,20 +136,22 @@ public partial class IntegrationTests
         var client = await _back.LoginAs(@class.StudentEmail);
 
         // Act
-        var calendar = await client.GetStudentAttendanceCalendar(year).Success();
+        var calendar = await client.GetStudentAttendanceCalendar(lastYear).Success();
+        var nextYearCalendar = await client.GetStudentAttendanceCalendar(nextYear).Success();
 
         // Assert
         StudentDayAttendanceStatus StatusOf(DateOnly d) =>
-            calendar.Items.First(i => i.Date == d.ToDateTime(TimeOnly.MinValue)).Status;
+            (d.Year == nextYear ? nextYearCalendar : calendar).Items.First(i => i.Date == d.ToDateTime(TimeOnly.MinValue)).Status;
 
-        calendar.Total.Should().Be(DateTime.IsLeapYear(year) ? 366 : 365);
+        calendar.Total.Should().Be(DateTime.IsLeapYear(lastYear) ? 366 : 365);
 
         StatusOf(presentLesson.Date).Should().Be(StudentDayAttendanceStatus.Present);
         StatusOf(absentLesson.Date).Should().Be(StudentDayAttendanceStatus.Absent);
-        StatusOf(futureLesson.Date).Should().Be(StudentDayAttendanceStatus.Undefined);
+        StatusOf(pendingLesson.Date).Should().Be(StudentDayAttendanceStatus.Undefined);
+        StatusOf(futureLessonDate).Should().Be(StudentDayAttendanceStatus.Undefined);
 
         // Feriado (Confraternização Universal) → sem aula
-        StatusOf(new DateOnly(year, 01, 01)).Should().Be(StudentDayAttendanceStatus.NoClass);
+        StatusOf(new DateOnly(lastYear, 01, 01)).Should().Be(StudentDayAttendanceStatus.NoClass);
 
         // Domingo anterior a uma aula → sem aula
         StatusOf(presentLesson.Date.AddDays(-1)).Should().Be(StudentDayAttendanceStatus.NoClass);

@@ -88,3 +88,21 @@ input:autofill {
   --color-violet-900: #3a1a8e;
   --color-violet-950: #220d61;
 }
+
+.pwa-banner-enter-active,
+.pwa-banner-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pwa-banner-enter-from,
+.pwa-banner-leave-to {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-banner-enter-from,
+  .pwa-banner-leave-to {
+    transform: none;
+  }
+}

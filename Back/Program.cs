@@ -50,6 +50,8 @@ app.UseBackgroundProcessorsTrigger();
 
 app.UseControllers();
 
+await app.RunProductionScript();
+
 app.Run();
 
 public partial class Program { }

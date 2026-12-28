@@ -136,6 +136,7 @@ const tables: TableRow[] = [
 
   { table: 'notifications', entity: 'Notification', group: 'notifications', dbSet: 'Notifications', note: 'Conteúdo da notificação, criado no escopo da instituição.' },
   { table: 'user_notifications', entity: 'UserNotification', group: 'notifications', dbSet: 'UserNotifications', note: 'Entrega da notificação a um usuário, com estado de leitura.' },
+  { table: 'push_subscriptions', entity: 'PushSubscription', group: 'notifications', dbSet: 'PushSubscriptions', note: 'Aparelho em que o usuário ativou as notificações push.' },
 
   { table: 'webhook_subscriptions', entity: 'WebhookSubscription', group: 'webhooks', dbSet: 'WebhookSubscriptions', note: 'Inscrição da instituição num evento, com URL de destino e segredo de assinatura.' },
   { table: 'webhook_calls', entity: 'WebhookCall', group: 'webhooks', dbSet: 'WebhookCalls', note: 'Disparo de um evento para uma inscrição.' },
