@@ -155,7 +155,7 @@ enfileiram o envio.
 - [ ] Toque abre a atividade certa, inclusive com a sessão expirada
 - [ ] Recusar a permissão e liberar depois pelos ajustes
 - [ ] Logout, entrar com outra conta e conferir que só ela recebe
-- [ ] App já instalado antes do deploy recebe o service worker novo depois de fechado e reaberto
+- [ ] App já instalado antes do deploy recebe o service worker novo ao ser aberto com internet
 - [ ] Modo avião continua mostrando a tela "Sem internet"
 
 ## Riscos

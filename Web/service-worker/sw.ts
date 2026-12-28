@@ -9,8 +9,10 @@ interface PushPayload {
   notification?: { title?: string, body?: string, tag?: string, lang?: string, navigate?: string }
 }
 
-self.addEventListener('message', (event) => {
-  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting()
+// Sem isso a versão nova só assume quando todas as janelas do Estud fecham, e até lá o push
+// cai na antiga. Trocar com o app aberto é seguro: o precache só tem a tela offline e os ícones.
+self.addEventListener('install', () => {
+  self.skipWaiting()
 })
 
 precacheAndRoute(self.__WB_MANIFEST)
